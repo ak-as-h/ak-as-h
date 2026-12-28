@@ -10,11 +10,11 @@
 
 ## About me
 
-I'm **Akash H**, a Computer Science and Engineering graduate (B.Tech, 2026) based in Thiruvananthapuram, Kerala. I build responsive, database-backed web applications and explore how AI can make software more useful.
+I'm **Akash H**, currently working as a **Full Stack Developer** and a Computer Science and Engineering graduate (B.Tech, 2026) based in Thiruvananthapuram, Kerala. I build responsive, database-backed web applications and have a strong interest in AI engineering.
 
 - **Development:** modern web interfaces, REST APIs, authentication and database workflows.
-- **Interests:** applied AI, LLM integration, automation and cloud deployment.
-- **Open to:** full-stack development opportunities and meaningful collaborations.
+- **Interests:** AI engineering, LLM integration, agentic systems, automation and cloud deployment.
+- **Focus:** practical software, thoughtful user experiences and continual learning.
 
 ## Tech stack
 
@@ -32,14 +32,53 @@ I'm **Akash H**, a Computer Science and Engineering graduate (B.Tech, 2026) base
 
 ## Featured projects
 
-> [!NOTE]
-> Project showcase coming soon. Selected projects will include a short overview, technology stack, source repository and live demo.
+A curated selection of my deployed applications, spanning business software, applied AI and full-stack development.
 
-<!-- FEATURED_PROJECTS_START
-| Project | Overview | Technologies | Source | Live demo |
-| :--- | :--- | :--- | :--- | :--- |
-| Project name | Key features and problem solved | Tech stack | Repository | Demo |
-FEATURED_PROJECTS_END -->
+<table>
+<tr><td width="50%" valign="top">
+<h3>VYRON CRM</h3>
+<sub><strong>FULL-STACK · BUSINESS SOFTWARE</strong></sub>
+<p>Multi-user CRM with lead management, sales pipeline, quotations, tasks, reports and role-based access.</p>
+<p><strong>Stack:</strong> Next.js, TypeScript, Tailwind CSS, MongoDB</p>
+<a href="https://industrial-intelligence-os.vercel.app"><img src="https://img.shields.io/badge/Open%20app-0F766E?style=flat-square&logo=vercel&logoColor=white" alt="Open app"></a> <a href="https://github.com/ak-as-h/Industrial-Intelligence-OS"><img src="https://img.shields.io/badge/Source_code-6D28D9?style=flat-square&logo=github&logoColor=white" alt="Source code"></a>
+</td><td width="50%" valign="top">
+<h3>Oakridge School Management</h3>
+<sub><strong>FULL-STACK · EDUCATION</strong></sub>
+<p>School management prototype with role-specific portals for staff, students and parents, including attendance, examinations and academic workflows.</p>
+<p><strong>Stack:</strong> Next.js, TypeScript, Supabase</p>
+<a href="https://oakridge-school-management-system.vercel.app"><img src="https://img.shields.io/badge/Open%20app-0F766E?style=flat-square&logo=vercel&logoColor=white" alt="Open app"></a> <a href="https://github.com/ak-as-h/School-Management-System-Prototype"><img src="https://img.shields.io/badge/Source_code-6D28D9?style=flat-square&logo=github&logoColor=white" alt="Source code"></a>
+</td></tr>
+<tr><td width="50%" valign="top">
+<h3>Smart Grocery OS</h3>
+<sub><strong>FULL-STACK · RETAIL OPERATIONS</strong></sub>
+<p>Retail operations prototype with inventory, point of sale, analytics, employee roles, approvals and automation workspaces.</p>
+<p><strong>Stack:</strong> React, Node.js, Express, Supabase, PostgreSQL</p>
+<a href="https://smart-grocery-os-rho.vercel.app"><img src="https://img.shields.io/badge/Open%20app-0F766E?style=flat-square&logo=vercel&logoColor=white" alt="Open app"></a> <a href="https://github.com/ak-as-h/Smart-Grocery-System-Prototype"><img src="https://img.shields.io/badge/Source_code-6D28D9?style=flat-square&logo=github&logoColor=white" alt="Source code"></a>
+</td><td width="50%" valign="top">
+<h3>Solitude</h3>
+<sub><strong>AI · MENTAL WELLNESS</strong></sub>
+<p>Mental wellness application designed around an AI chatbot, mood tracking, breathing exercises and voice interaction.</p>
+<p><strong>Stack:</strong> React / Next.js, Supabase, Ollama</p>
+<a href="https://solitudeai.vercel.app"><img src="https://img.shields.io/badge/Public%20preview-0F766E?style=flat-square&logo=vercel&logoColor=white" alt="Public preview"></a>
+</td></tr>
+<tr><td width="50%" valign="top">
+<h3>FreshKeep</h3>
+<sub><strong>FULL-STACK · FOOD WASTE REDUCTION</strong></sub>
+<p>Food-expiry tracker with inventory management, category filters, expiry countdowns, statistics and REST API integration.</p>
+<p><strong>Stack:</strong> React, Tailwind CSS, Axios, JSON Server</p>
+<a href="https://fresh-keep-fe.vercel.app"><img src="https://img.shields.io/badge/Live%20demo-0F766E?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"></a> <a href="https://github.com/ak-as-h/Fresh-Keep-FE"><img src="https://img.shields.io/badge/Source_code-6D28D9?style=flat-square&logo=github&logoColor=white" alt="Source code"></a>
+</td><td width="50%" valign="top">
+<h3>Resume Builder</h3>
+<sub><strong>WEB APPLICATION · PRODUCTIVITY</strong></sub>
+<p>Interactive resume builder with form-based editing, live previews and downloadable PDF resumes.</p>
+<p><strong>Stack:</strong> React, Material UI, Axios, jsPDF</p>
+<a href="https://resume-builder-fe-akash.vercel.app"><img src="https://img.shields.io/badge/Live%20demo-0F766E?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"></a> <a href="https://github.com/ak-as-h/ResumeBuilder-FE"><img src="https://img.shields.io/badge/Source_code-6D28D9?style=flat-square&logo=github&logoColor=white" alt="Source code"></a>
+</td></tr>
+</table>
+
+<sub>Some applications require sign-in. Source links are included only for public repositories.</sub>
+
+
 
 ## Education
 
