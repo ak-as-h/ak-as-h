@@ -1,6 +1,6 @@
 <!-- Akash H / Code Playground: original animated artwork, native GitHub navigation and collapsible project cases. -->
 <div align="center">
-  <img src="assets/playground-cover.svg" width="100%" alt="Akash H, Full Stack Developer. Code Playground: build, solve, ship."/>
+  <a href="#choose-a-route"><img src="assets/playground-cover.svg" width="100%" alt="Akash H, Full Stack Developer. Code Playground: build, solve, ship. Open project routes." /></a>
   <br/>
   <a href="https://portfolio-akashh.vercel.app/"><b>Portfolio ↗</b></a> &nbsp; / &nbsp;
   <a href="https://linkedin.com/in/akash-h-/"><b>LinkedIn ↗</b></a> &nbsp; / &nbsp;
