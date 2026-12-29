@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-labelledby="title desc">
+<title id="title">Akash H — Code Playground</title><desc id="desc">A kinetic typographic playground with a moving marquee, flipping project tiles and a bold geometric developer identity.</desc>
+<defs>
+<clipPath id="outer"><rect x="1" y="1" width="898" height="348" rx="8"/></clipPath>
+<clipPath id="ticker"><rect x="2" y="305" width="896" height="43"/></clipPath>
+<clipPath id="words"><rect x="33" y="84" width="460" height="97"/></clipPath>
+<pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#202326" stroke-opacity=".10"/></pattern>
+</defs>
+<style>
+.s{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.3px}
+.words{animation:words 9s infinite cubic-bezier(.68,0,.23,1)}.marquee{animation:marquee 13s linear infinite}.tileflip{animation:flip 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.echo{animation:echo 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.cursor{animation:step 1s steps(1,end) infinite}.arrow{animation:arrow 2.6s ease-in-out infinite}.slider{animation:slider 5s ease-in-out infinite}
+@keyframes words{0%,24%{transform:translateY(0)}33%,57%{transform:translateY(-100px)}66%,90%{transform:translateY(-200px)}100%{transform:translateY(-300px)}}
+@keyframes marquee{to{transform:translateX(-412px)}}
+@keyframes flip{0%,100%{transform:rotate(0deg) scale(1)}40%,60%{transform:rotate(-7deg) scale(.94)}}
+@keyframes echo{0%,100%{transform:rotate(0deg)}40%,60%{transform:rotate(6deg)}}
+@keyframes step{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes arrow{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-8px)}}
+@keyframes slider{0%,100%{transform:translateX(0)}50%{transform:translateX(126px)}}
+@media(prefers-reduced-motion:reduce){.words,.marquee,.tileflip,.echo,.cursor,.arrow,.slider{animation:none}}
+</style>
+<g clip-path="url(#outer)">
+<rect width="900" height="350" fill="#F5F1E6"/>
+<rect width="900" height="350" fill="url(#grid)"/>
+<path d="M514 0v305" stroke="#17191C" stroke-width="2"/>
+<rect x="0" y="0" width="514" height="44" fill="#16191E"/>
+<text x="31" y="28" class="m" font-size="12" font-weight="700" fill="#F5F1E6">AKASH H / INTERACTIVE PORTFOLIO</text>
+<text x="485" y="28" text-anchor="end" class="m" font-size="12" fill="#E7FF5A">01—06</text>
+<text x="32" y="68" class="m" font-size="12" fill="#4E555C">A DEVELOPER'S PLAYGROUND</text>
+<g clip-path="url(#words)"><g class="words" fill="#16191E" font-size="87" font-weight="900" letter-spacing="-4" font-family="system-ui,-apple-system,sans-serif">
+<text x="27" y="164">BUILD.</text><text x="27" y="264">SOLVE.</text><text x="27" y="364">SHIP.</text><text x="27" y="464">BUILD.</text></g></g>
+<rect x="32" y="184" width="450" height="5" fill="#16191E"/>
+<text x="32" y="220" class="s" fill="#16191E" font-size="25" font-weight="800">Full Stack Developer</text>
+<text x="32" y="246" class="s" fill="#43464B" font-size="16" font-weight="600">Python · AI engineering · Automation</text>
+<rect x="32" y="263" width="191" height="27" rx="1" fill="#E7FF5A" stroke="#16191E" stroke-width="1.4"/>
+<text x="44" y="281" class="m" fill="#16191E" font-size="11" font-weight="700">EXPLORE THE INDEX</text><text x="211" y="280" class="s" text-anchor="end" fill="#16191E" font-size="15">↓</text>
+<text x="482" y="281" class="m" text-anchor="end" fill="#4E555C" font-size="10">KERALA, INDIA</text>
+<!-- right: experimental stacked project cartridges -->
+<rect x="515" width="385" height="305" fill="#E7FF5A"/>
+<path d="M515 44h385M515 264h385" stroke="#17191C" stroke-width="2"/>
+<text x="539" y="28" class="m" font-size="12" font-weight="700" fill="#16191E">THE PROJECT ENGINE</text>
+<text x="876" y="28" class="m" text-anchor="end" font-size="11" fill="#16191E">IN MOTION</text>
+<g transform="translate(548 54)">
+<path d="M0 0h315v199H0z" stroke="#181A1C" stroke-dasharray="3 6" fill="none"/>
+<g class="echo"><path d="M20 37l147-28 116 45-4 87-147 31-112-46z" fill="#923CEF" stroke="#17191C" stroke-width="2.5"/>
+<path d="M20 37l112 44 151-27m-151 27v91" fill="none" stroke="#17191C" stroke-width="2.5"/></g>
+<g class="tileflip"><path d="M21 54l147-29 116 45-4 87-147 31-112-46z" fill="#FF795B" stroke="#17191C" stroke-width="2.5"/>
+<path d="M21 54l112 44 151-28-116-45z" fill="#FFC0A8" stroke="#17191C" stroke-width="2.5"/>
+<path d="M133 98v90l147-31 4-87z" fill="#FF9479" stroke="#17191C" stroke-width="2.5"/>
+<path d="M21 54l112 44v90l-112-46z" fill="#ED6048" stroke="#17191C" stroke-width="2.5"/>
+<path d="M46 86l29 10 1 17-29-10zm41 15 28 10v17l-28-10z" fill="#16191E"/>
+<path d="M50 120l62 24" stroke="#16191E" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(154 115) skewY(-12)"><rect width="107" height="17" fill="#17191C"/><rect y="28" width="70" height="9" fill="#17191C" opacity=".8"/><rect y="43" width="87" height="7" fill="#17191C" opacity=".65"/></g>
+<path d="M128 47l50 20-32 6-51-19z" fill="#17191C"/>
+<path d="M191 43l22 9-22 5-21-9z" fill="#17191C"/>
+</g>
+<g class="arrow" stroke="#16191E" stroke-width="4" fill="none" stroke-linecap="square"><path d="M270 21l24-18m-12 1h12v12"/></g>
+<circle cx="9" cy="192" r="4" fill="#16191E"/><circle cx="307" cy="192" r="4" fill="#16191E"/>
+</g>
+<text x="538" y="286" class="m" font-size="10" fill="#16191E">IDEA</text><rect x="583" y="278" width="155" height="8" fill="#16191E" opacity=".22"/><rect class="slider" x="583" y="278" width="29" height="8" fill="#16191E"/><text x="876" y="286" class="m" text-anchor="end" font-size="10" fill="#16191E">DELIVERY</text>
+<!-- kinetic marquee -->
+<rect y="305" width="900" height="45" fill="#181B1F"/>
+<g clip-path="url(#ticker)"><g class="marquee"><text x="31" y="333" class="m" fill="#E7FF5A" font-size="12" font-weight="700">● DESIGN   /   ENGINEER   /   AUTOMATE   /</text><text x="443" y="333" class="m" fill="#F5F1E6" font-size="12" font-weight="700">● DESIGN   /   ENGINEER   /   AUTOMATE   /</text><text x="855" y="333" class="m" fill="#E7FF5A" font-size="12" font-weight="700">● DESIGN   /   ENGINEER   /   AUTOMATE   /</text><text x="1267" y="333" class="m" fill="#F5F1E6" font-size="12" font-weight="700">● DESIGN   /   ENGINEER   /   AUTOMATE   /</text></g></g></g>
+<rect x="1" y="1" width="898" height="348" rx="8" fill="none" stroke="#17191C" stroke-width="2"/></svg>
