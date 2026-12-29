@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392" role="img" aria-labelledby="title desc">
+<title id="title">Akash H — The Build Lab</title><desc id="desc">An animated illustrated night-time developer workshop: code runs on a monitor, a little robot floats, steam rises from a mug and lights twinkle.</desc>
+<defs>
+ <clipPath id="frame"><rect x="1" y="1" width="898" height="390" rx="17"/></clipPath>
+ <clipPath id="window"><rect x="416" y="40" width="182" height="117" rx="3"/></clipPath>
+ <clipPath id="screen"><rect x="626" y="126" width="188" height="100" rx="3"/></clipPath>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#252445"/><stop offset="1" stop-color="#63517B"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#302E49"/><stop offset="1" stop-color="#17192D"/></linearGradient>
+ <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#C8BCA8" opacity=".35"/></pattern>
+</defs>
+<style>
+.s{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px}
+.robot{animation:float 3.4s ease-in-out infinite}.steam{animation:steam 2.6s ease-in-out infinite}.star{animation:star 3s ease-in-out infinite}.type{animation:type 6s steps(12,end) infinite}.blink{animation:blink 1.2s steps(1,end) infinite}.check{animation:check 6s linear infinite}.toggle{animation:toggle 6s steps(1,end) infinite}.cursor{animation:cursor 6s steps(12,end) infinite}.train{animation:train 6s linear infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes steam{0%{transform:translateY(0);opacity:0}25%{opacity:.75}90%,100%{transform:translateY(-9px);opacity:0}}
+@keyframes star{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes type{0%{width:0}58%,100%{width:105px}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes check{0%,55%{opacity:0}65%,100%{opacity:1}}
+@keyframes toggle{0%,59%{opacity:1}60%,100%{opacity:0}}
+@keyframes cursor{0%{transform:translateX(0)}58%,100%{transform:translateX(104px)}}
+@keyframes train{0%{transform:translateX(-50px)}100%{transform:translateX(210px)}}
+@media(prefers-reduced-motion:reduce){.robot,.steam,.star,.type,.blink,.check,.toggle,.cursor,.train{animation:none}.check{opacity:1}.toggle{opacity:0}}
+</style>
+<g clip-path="url(#frame)">
+<!-- warm editorial left -->
+<rect width="900" height="392" fill="#F5E9D6"/>
+<rect width="400" height="392" fill="url(#paper)"/>
+<rect x="24" y="22" width="347" height="348" rx="11" fill="none" stroke="#CFC1AD"/>
+<rect x="39" y="38" width="150" height="24" rx="12" fill="#233047"/>
+<circle cx="52" cy="50" r="4" fill="#8BE5C2" class="star"/>
+<text x="65" y="54" class="m" font-size="10" fill="#FFF5E0">PERSONAL WORKSHOP</text>
+<text x="40" y="105" class="m" font-size="13" font-weight="700" fill="#9B5037">AKASH H / DEVELOPER</text>
+<text x="38" y="173" class="s" font-size="55" font-weight="900" letter-spacing="-2.7" fill="#172438">THE BUILD</text>
+<text x="38" y="237" class="s" font-size="67" font-weight="900" letter-spacing="-3.5" fill="#172438">LAB</text>
+<path d="M42 248H298" stroke="#ED9C63" stroke-width="7" stroke-linecap="round"/>
+<text x="42" y="280" class="s" font-size="20" font-weight="750" fill="#26354C">Full Stack Developer</text>
+<text x="42" y="305" class="s" font-size="16" fill="#4B5360">Python · AI Engineering · Automation</text>
+<path d="M42 330h311" stroke="#C9B9A3"/>
+<text x="42" y="352" class="m" font-size="10" font-weight="700" fill="#6C655E">KERALA, INDIA</text>
+<text x="350" y="352" text-anchor="end" class="m" font-size="10" fill="#6C655E">BUILD / LEARN</text>
+<!-- illustrated workshop -->
+<rect x="391" width="509" height="392" fill="#191C32"/>
+<rect x="401" y="10" width="489" height="372" rx="11" fill="#2A2D47" stroke="#13182A" stroke-width="2"/>
+<path d="M402 252H890V382H402Z" fill="url(#floor)"/>
+<path d="M403 252H889M434 289H890M403 337H890M450 382l90-130M602 382l20-130M780 382l-76-130" fill="none" stroke="#55516C" stroke-width="1" opacity=".48"/>
+<!-- framed skyline and moving cable car -->
+<rect x="408" y="32" width="198" height="133" rx="8" fill="#0E162A" stroke="#776582" stroke-width="2"/>
+<g clip-path="url(#window)">
+<rect x="416" y="40" width="182" height="117" fill="url(#sky)"/>
+<circle cx="568" cy="66" r="18" fill="#F6C690"/><circle cx="579" cy="59" r="18" fill="#302B51"/>
+<g fill="#FFE8BE"><rect x="424" y="47" width="2.5" height="2.5" class="star" style="animation-delay:-0.00s"/><rect x="471" y="70" width="1.5" height="1.5" class="star" style="animation-delay:-0.29s"/><rect x="518" y="93" width="1.5" height="1.5" class="star" style="animation-delay:-0.58s"/><rect x="565" y="65" width="2.5" height="2.5" class="star" style="animation-delay:-0.87s"/><rect x="445" y="88" width="1.5" height="1.5" class="star" style="animation-delay:-1.16s"/><rect x="492" y="60" width="1.5" height="1.5" class="star" style="animation-delay:-1.45s"/><rect x="539" y="83" width="2.5" height="2.5" class="star" style="animation-delay:-1.74s"/><rect x="586" y="55" width="1.5" height="1.5" class="star" style="animation-delay:-2.03s"/><rect x="466" y="78" width="1.5" height="1.5" class="star" style="animation-delay:-2.32s"/><rect x="513" y="50" width="2.5" height="2.5" class="star" style="animation-delay:-2.61s"/><rect x="560" y="73" width="1.5" height="1.5" class="star" style="animation-delay:-2.90s"/></g>
+<path d="M416 133l27-24 24 15 27-30 29 31 24-22 25 28 26-18v44H416Z" fill="#433C64"/>
+<path d="M416 143l21-9 24 5 18-17 28 14 18-10 23 8 28-20 22 17v26H416Z" fill="#292B47"/>
+<g fill="#20273D"><rect x="422" y="132" width="13" height="25"/><rect x="441" y="122" width="21" height="35"/><rect x="470" y="139" width="15" height="18"/><rect x="512" y="127" width="15" height="30"/><rect x="535" y="116" width="18" height="41"/><rect x="563" y="137" width="20" height="20"/></g>
+<g fill="#F6C690" opacity=".85"><rect x="445" y="128" width="3" height="4"/><rect x="454" y="137" width="3" height="4"/><rect x="539" y="121" width="3" height="4"/><rect x="546" y="132" width="3" height="4"/><rect x="516" y="131" width="3" height="4"/></g>
+<path d="M416 104L598 91" stroke="#D7B6D0" opacity=".5"/>
+<g class="train"><path d="M435 103v7" stroke="#E5BAB2"/><rect x="424" y="110" width="22" height="11" rx="3" fill="#E69A72"/><rect x="428" y="112" width="5" height="4" fill="#2D3255"/><rect x="436" y="112" width="5" height="4" fill="#2D3255"/></g>
+</g>
+<path d="M507 40v117M416 100h182" stroke="#10182B" stroke-width="5"/>
+<rect x="409" y="160" width="196" height="8" rx="3" fill="#93809B"/>
+<!-- wall note / clock -->
+<rect x="637" y="32" width="113" height="56" rx="6" fill="#E6C496" stroke="#171D31" stroke-width="3"/>
+<text x="651" y="51" class="m" font-size="10" font-weight="700" fill="#683E3B">BUILD NOTES</text>
+<path d="M651 60h69m-69 10h55m-55 9h34" stroke="#A77E65" stroke-width="3" stroke-linecap="round"/>
+<circle cx="842" cy="59" r="25" fill="#141B2D" stroke="#A899AC" stroke-width="3"/>
+<path d="M842 43v16l11 7" stroke="#E7BC95" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="842" cy="59" r="3" fill="#E7BC95"/>
+<!-- desk -->
+<rect x="421" y="265" width="445" height="94" rx="10" fill="#191926" opacity=".7"/>
+<path d="M432 258l17-14h410l20 14v18H432Z" fill="#CEA27A" stroke="#0F1729" stroke-width="3"/>
+<path d="M432 258h447v18H432Z" fill="#9D694F"/>
+<rect x="450" y="276" width="13" height="89" rx="3" fill="#693F3D"/>
+<rect x="848" y="276" width="13" height="89" rx="3" fill="#693F3D"/>
+<!-- monitor -->
+<rect x="613" y="113" width="215" height="132" rx="9" fill="#141B2D" stroke="#9185A8" stroke-width="2"/>
+<rect x="626" y="126" width="188" height="100" rx="3" fill="#0D1726"/>
+<g clip-path="url(#screen)">
+<rect x="626" y="126" width="188" height="18" fill="#28334C"/>
+<circle cx="636" cy="135" r="3" fill="#EC9A83"/><circle cx="646" cy="135" r="3" fill="#F6C690"/><circle cx="656" cy="135" r="3" fill="#8BE5C2"/>
+<text x="803" y="138" text-anchor="end" class="m" font-size="8" fill="#BCCBDC">build.py</text>
+<g class="m" font-size="12"><text x="635" y="161" fill="#C9A7ED">def</text><text x="663" y="161" fill="#8BE5C2">build():</text>
+<text x="635" y="179" fill="#788EAA">  # make things work</text>
+<text x="635" y="197" fill="#F6C690">&gt;</text><svg x="650" y="185" width="105" height="16" overflow="hidden" class="type"><text y="12" class="m" font-size="11" fill="#F5E9D6">run project</text></svg><rect class="cursor blink" x="650" y="186" width="5" height="12" fill="#8BE5C2"/>
+<text class="toggle" x="635" y="215" fill="#B5ABCB" font-size="10">compiling...</text><text class="check" x="635" y="215" fill="#8BE5C2" font-size="10">✓ BUILD SUCCESS</text></g>
+</g>
+<rect x="706" y="245" width="28" height="12" fill="#81748D"/><rect x="682" y="255" width="76" height="5" rx="2" fill="#C0B0C4"/>
+<!-- keyboard / coffee -->
+<path d="M650 261h126l11 10H641Z" fill="#30334D" stroke="#1A1C30" stroke-width="2"/>
+<g stroke="#B7A4BF" stroke-width="1.1" opacity=".7"><path d="M652 264h122M649 267h128M660 262v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7"/></g>
+<path d="M470 232h38v29h-38z" fill="#F1D9AA" stroke="#493E4C" stroke-width="2"/><path d="M507 238h9a7 7 0 0 1 0 14h-9" fill="none" stroke="#F1D9AA" stroke-width="5"/>
+<ellipse cx="489" cy="232" rx="19" ry="5" fill="#8D5B4C"/><g class="steam" stroke="#FFF2D2" stroke-width="2" fill="none" opacity=".65"><path d="M480 224q-5-7 0-14t0-14M494 223q6-7 0-14t0-14"/></g>
+<!-- helpful floating robot -->
+<ellipse cx="562" cy="257" rx="37" ry="6" fill="#22223A" opacity=".55"/>
+<g class="robot">
+<path d="M561 171v-10" stroke="#F0B58B" stroke-width="3"/><circle cx="561" cy="158" r="4" fill="#F6C690" class="star"/>
+<rect x="526" y="173" width="72" height="57" rx="19" fill="#E5C299" stroke="#161B2E" stroke-width="3"/>
+<rect x="534" y="182" width="56" height="35" rx="10" fill="#26344A"/>
+<g fill="#8BE5C2" class="blink"><rect x="547" y="192" width="7" height="11" rx="2"/><rect x="570" y="192" width="7" height="11" rx="2"/></g>
+<path d="M556 208q6 6 12 0" fill="none" stroke="#8BE5C2" stroke-width="2" stroke-linecap="round"/>
+<path d="M526 204h-7v14m79-14h7v14" stroke="#C08E78" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M545 233l4 8 5-8m14 0 5 8 4-8" fill="none" stroke="#8BE5C2" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+</g>
+<!-- potted plant and books -->
+<path d="M835 235v-22m0 10q-22-21-20-32 18 1 20 24m0 5q22-20 22-33-19 4-22 23" stroke="#7CB99E" fill="none" stroke-width="5" stroke-linecap="round"/>
+<path d="M819 235h32l-5 24h-22z" fill="#E39975" stroke="#212638" stroke-width="2"/>
+<rect x="462" y="299" width="73" height="11" rx="2" fill="#E69A72"/><rect x="467" y="310" width="68" height="13" rx="2" fill="#8BE5C2"/><rect x="462" y="323" width="76" height="11" rx="2" fill="#C9A7ED"/>
+<path d="M473 299v11m12 0v13m-11 0v11" stroke="#2C3446" stroke-width="2"/>
+<!-- stool, foreground workshop label -->
+<ellipse cx="727" cy="343" rx="43" ry="12" fill="#151A2C"/>
+<path d="M700 342l-8 25m62-25 8 25" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+<rect x="682" y="321" width="91" height="25" rx="12" fill="#8B758D" stroke="#1A2034" stroke-width="3"/>
+<rect x="411" y="350" width="122" height="22" rx="11" fill="#10192B" stroke="#7C8A9D"/>
+<circle cx="424" cy="361" r="4" fill="#8BE5C2" class="star"/><text x="436" y="365" fill="#BBD8D1" class="m" font-size="9">LAB ONLINE</text>
+</g><rect x="1" y="1" width="898" height="390" rx="17" fill="none" stroke="#5D5864" stroke-width="2"/>
+</svg>

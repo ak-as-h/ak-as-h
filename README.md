@@ -1,6 +1,6 @@
-<!-- Akash H / Signal: original, self-hosted SVG artwork -->
+<!-- Akash H / The Build Lab: original hand-coded animated SVG illustrations -->
 <div align="center">
-  <img src="assets/signal-hero.svg" width="100%" alt="Akash H — Full Stack Developer · Python · AI Engineering · Automation" />
+  <img src="assets/build-lab.svg" width="100%" alt="Akash H — Full Stack Developer · Python · AI Engineering · Automation" />
   <br/>
   <a href="https://portfolio-akashh.vercel.app/"><b>Portfolio ↗</b></a>
   &nbsp; / &nbsp;
@@ -9,7 +9,7 @@
   <a href="https://github.com/ak-as-h?tab=repositories"><b>Repositories ↗</b></a>
 </div>
 
-## 01 / About
+## 01 / Meet the builder
 
 I'm **Akash H**, a Full Stack Developer working with Python and modern web technologies, based in Thiruvananthapuram, Kerala. I'm a Computer Science and Engineering graduate with a strong interest in **AI engineering**, LLM integration and intelligent business automation.
 
@@ -20,9 +20,20 @@ I enjoy building products that connect a thoughtful interface to reliable backen
 | Full-stack development · Python · REST APIs | AI engineering · Agentic systems · LLM integration |
 | Authentication · SQL · Database workflows | Automation · Cloud deployment |
 
-<img src="assets/system-flow.svg" width="100%" alt="How I build: interface (React and Next.js), API (Python and Node.js), data (SQL and Supabase), intelligence (LLMs and automation)" />
+## 02 / A city built from code
 
-## 03 / Selected work
+<a href="https://github.com/ak-as-h"><img src="assets/contribution-city.svg" width="100%" alt="Contribution skyline based on 105 publicly visible GitHub contributions; each building represents a week. Snapshot: December 29, 2026." /></a>
+
+<details>
+<summary><b>Behind the skyline</b></summary>
+
+Each tower represents one week of my public GitHub activity. Building heights are scaled to contribution counts, with small foundations marking quiet weeks. The passing tram and lights are animated in SVG.
+
+This visual uses the public contribution calendar from December 28, 2025 to December 29, 2026 (105 contributions, 18 active weeks, peak week 20). It is a snapshot, not a live counter.
+
+</details>
+
+## 03 / Projects from the lab
 
 Six deployed applications across business software, applied AI and everyday productivity.
 
@@ -97,7 +108,7 @@ John Cox Memorial CSI Institute of Technology, Trivandrum
 
 <div align="center">
   <br/>
-  <sub>DESIGNED TO BUILD · BUILT TO LEARN</sub><br/>
+  <sub>THE BUILD LAB · ALWAYS A WORK IN PROGRESS</sub><br/>
   <b>Let's build something useful.</b><br/>
   <a href="https://portfolio-akashh.vercel.app/">Explore my work ↗</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/akash-h-/">Connect on LinkedIn ↗</a>
 </div>
