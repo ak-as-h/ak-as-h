@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="325" viewBox="0 0 900 325" role="img" aria-labelledby="title desc">
+<title id="title">Akash H — Full stack developer and AI engineering enthusiast</title>
+<desc id="desc">Midnight-blue circuit-inspired composition with a rotating orbital mark and moving signals.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0B1423"/><stop offset="1" stop-color="#191C37"/></linearGradient>
+ <linearGradient id="accent"><stop stop-color="#78F0D1"/><stop offset=".51" stop-color="#93B8FF"/><stop offset="1" stop-color="#C4A1FF"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#7467DB" stop-opacity=".28"/><stop offset="1" stop-color="#7467DB" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#9AA8D1" stroke-opacity=".075"/></pattern>
+ <clipPath id="panel"><rect x="1" y="1" width="898" height="323" rx="20"/></clipPath>
+</defs>
+<style>
+ .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:2px}
+ .sans{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+ .orbit{transform-origin:707px 166px;animation:orbit 22s linear infinite}
+ .counter{transform-origin:707px 166px;animation:counter 30s linear infinite}
+ .signal{stroke-dasharray:9 105;animation:signal 3.2s linear infinite}
+ .pulse{animation:pulse 3.6s ease-in-out infinite}
+ .beam{animation:beam 5s ease-in-out infinite}
+ @keyframes orbit{to{transform:rotate(360deg)}}
+ @keyframes counter{to{transform:rotate(-360deg)}}
+ @keyframes signal{to{stroke-dashoffset:-114}}
+ @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+ @keyframes beam{0%,100%{opacity:.4}50%{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.orbit,.counter,.signal,.pulse,.beam{animation:none}}
+</style>
+<g clip-path="url(#panel)">
+<rect width="900" height="325" fill="url(#bg)"/>
+<rect width="900" height="325" fill="url(#grid)"/>
+<circle cx="707" cy="166" r="210" fill="url(#glow)"/>
+<path d="M0 286H900" stroke="#596583" stroke-opacity=".42"/>
+<path d="M522 0V325" stroke="#596583" stroke-opacity=".35" stroke-dasharray="3 8"/>
+<rect x="32" y="29" width="185" height="28" rx="14" fill="#152D34" stroke="#34766B"/>
+<circle class="pulse" cx="47" cy="43" r="4" fill="#78F0D1"/>
+<text x="60" y="47" class="mono" font-size="10" fill="#A9F4E4">DEVELOPER PROFILE</text>
+<text x="35" y="132" class="sans" font-weight="800" font-size="77" letter-spacing="-5" fill="#F5F3FF">Akash H</text>
+<rect x="38" y="147" width="415" height="4" rx="2" fill="url(#accent)"/>
+<text x="39" y="187" class="sans" font-size="25" font-weight="600" fill="#F5F3FF">Full Stack Developer</text>
+<text x="40" y="218" class="sans" font-size="20" fill="#AABFE6">Python · AI Engineering · Automation</text>
+<text x="40" y="259" class="mono" font-size="11" fill="#83A1B9">THIRUVANANTHAPURAM, INDIA</text>
+<g fill="none" stroke="#53638E" stroke-width="1">
+ <circle cx="707" cy="166" r="115" stroke-dasharray="2 6"/><circle cx="707" cy="166" r="94"/><circle cx="707" cy="166" r="65" stroke-opacity=".6"/>
+ <path d="M707 33v14m0 237v15M575 166h14m236 0h15"/>
+ <path d="M590 76l22 19m213 160-22-19M590 255l22-19m213-160-22 19"/>
+ <path d="M537 86h60l26 26M537 245h60l26-26M801 111l30-31h69M801 222l30 31h69"/>
+</g>
+<g class="orbit" fill="none">
+ <ellipse cx="707" cy="166" rx="120" ry="56" transform="rotate(-28 707 166)" stroke="#78F0D1" stroke-width="1.4" opacity=".8"/>
+ <circle cx="813" cy="109" r="5" fill="#78F0D1"/>
+ <circle cx="601" cy="222" r="3" fill="#C0FFE9"/>
+</g>
+<g class="counter" fill="none">
+ <ellipse cx="707" cy="166" rx="119" ry="53" transform="rotate(57 707 166)" stroke="#C4A1FF" opacity=".8"/>
+ <circle cx="772" cy="265" r="5" fill="#C4A1FF"/>
+ <circle cx="642" cy="67" r="3" fill="#E5D5FF"/>
+</g>
+<circle cx="707" cy="166" r="48" fill="#10182D" stroke="url(#accent)" stroke-width="2"/>
+<path d="M681 187l26-50 26 50m-42-17h32" fill="none" stroke="#F3F5FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M731 137l10 10-10 10" stroke="#78F0D1" fill="none" stroke-width="2"/>
+<g stroke="url(#accent)" stroke-linecap="round" stroke-width="2" fill="none">
+ <path class="signal" d="M537 86h60l26 26"/><path class="signal" style="animation-delay:-1.4s" d="M537 245h60l26-26"/>
+ <path class="signal" style="animation-delay:-.8s" d="M801 111l30-31h69"/><path class="signal" style="animation-delay:-2s" d="M801 222l30 31h69"/>
+</g>
+<text x="539" y="23" class="mono" font-size="10" fill="#9DB1CE">SIGNAL / 01</text>
+<text x="39" y="309" class="mono" font-size="10" fill="#AABFE6">BUILD  /  LEARN  /  ITERATE</text>
+<text x="861" y="309" text-anchor="end" class="mono" font-size="10" fill="#96E9D5">SYSTEMS IN MOTION</text>
+<path class="beam" d="M530 286H900" stroke="url(#accent)" stroke-width="1.5"/>
+</g><rect x="1" y="1" width="898" height="323" rx="20" fill="none" stroke="#3D4968" stroke-width="2"/>
+</svg>
