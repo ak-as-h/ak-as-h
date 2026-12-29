@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="358" viewBox="0 0 900 358" role="img" aria-labelledby="title desc">
+<title id="title">VYRON CRM — enquiry to quotation workflow</title>
+<desc id="desc">An illustrated, representative workflow of the documented CRM functions, not a real production screenshot. Sample fictional lead data flows through lead capture, opportunity pipeline and itemized revision-tracked quotation.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F4F7FA"/><stop offset="1" stop-color="#E8EFF4"/></linearGradient>
+ <linearGradient id="line"><stop stop-color="#327C91"/><stop offset="1" stop-color="#2CADA1"/></linearGradient>
+ <clipPath id="border"><rect x="1" y="1" width="898" height="356" rx="12"/></clipPath>
+</defs>
+<style>.s{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.m{font-family:ui-monospace,Consolas,monospace;letter-spacing:.6px}.flow{stroke-dasharray:6 55;animation:flow 2.4s linear infinite}.outline{animation:outline 7.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-61}}@keyframes outline{0%,100%{stroke-opacity:.25}15%,35%{stroke-opacity:1}50%,90%{stroke-opacity:.25}}@media(prefers-reduced-motion:reduce){.flow,.outline{animation:none}}</style>
+<g clip-path="url(#border)">
+<rect width="900" height="358" fill="url(#bg)"/>
+<text x="27" y="31" class="m" fill="#417582" font-size="11" font-weight="700">FEATURED SYSTEM / VYRON CRM</text>
+<text x="26" y="63" class="s" fill="#102731" font-size="27" font-weight="760" letter-spacing="-1">From an enquiry to a quotation.</text>
+<text x="27" y="86" class="s" fill="#536D79" font-size="13">A representative workflow based on the public project documentation.</text>
+<path d="M289 200h23M586 200h23" stroke="#90A8B2" stroke-width="2"/>
+<path d="M289 200h23M586 200h23" stroke="#2CADA1" stroke-width="3" class="flow"/>
+<!-- three product-inspired technical cards -->
+<g transform="translate(26 111)">
+ <rect width="260" height="178" rx="9" fill="#FFFFFF" stroke="#BCCCD4"/>
+ <rect class="outline" x="1" y="1" width="258" height="176" rx="9" fill="none" stroke="#238B96" stroke-width="2"/>
+ <path d="M0 38h260" stroke="#D7E2E8"/>
+ <rect x="13" y="12" width="24" height="16" rx="4" fill="#E1F3F0"/><text x="25" y="23" class="m" font-size="10" text-anchor="middle" fill="#267E79">01</text><text x="45" y="23" class="s" font-size="12" font-weight="700" fill="#213B49">Capture</text>
+ <text x="15" y="61" class="s" font-size="17" font-weight="700" fill="#132B37">New customer enquiry</text>
+ <rect x="15" y="74" width="230" height="66" rx="6" fill="#F3F7FA" stroke="#DDE7EC"/>
+ <text x="26" y="92" class="m" font-size="9" fill="#638391">SAMPLE LEAD</text><text x="26" y="110" class="s" font-size="12" font-weight="650" fill="#273D49">Example Manufacturing Co.</text>
+ <text x="26" y="126" class="s" font-size="10" fill="#6B8591">Enquiry recorded · owner assigned</text>
+ <rect x="15" y="148" width="105" height="18" rx="5" fill="#DFF4EC"/><text x="67" y="161" class="s" font-size="10" text-anchor="middle" font-weight="650" fill="#197D5C">Lead created</text>
+</g>
+<g transform="translate(320 111)">
+ <rect width="260" height="178" rx="9" fill="#FFFFFF" stroke="#BCCCD4"/>
+ <rect class="outline" style="animation-delay:-2.4s" x="1" y="1" width="258" height="176" rx="9" fill="none" stroke="#238B96" stroke-width="2"/>
+ <path d="M0 38h260" stroke="#D7E2E8"/>
+ <rect x="13" y="12" width="24" height="16" rx="4" fill="#E1F3F0"/><text x="25" y="23" class="m" font-size="10" text-anchor="middle" fill="#267E79">02</text><text x="45" y="23" class="s" font-size="12" font-weight="700" fill="#213B49">Qualify &amp; track</text>
+ <text x="15" y="61" class="s" font-size="17" font-weight="700" fill="#132B37">Sales pipeline</text>
+ <g class="s"><rect x="15" y="74" width="70" height="66" rx="5" fill="#F3F7FA" stroke="#DDE7EC"/><rect x="95" y="74" width="70" height="66" rx="5" fill="#E3F3F3" stroke="#96CFC9"/><rect x="175" y="74" width="70" height="66" rx="5" fill="#F3F7FA" stroke="#DDE7EC"/>
+ <text x="50" y="91" font-size="9" text-anchor="middle" fill="#526E7D">New</text><text x="130" y="91" font-size="9" text-anchor="middle" fill="#266D73">Qualified</text><text x="210" y="91" font-size="9" text-anchor="middle" fill="#526E7D">Proposal</text>
+ <rect x="102" y="101" width="56" height="25" rx="4" fill="#FFFFFF" stroke="#B6DDD8"/><text x="130" y="112" font-size="8" text-anchor="middle" font-weight="700" fill="#2D6570">Example Co.</text><rect x="113" y="117" width="34" height="3" rx="1.5" fill="#64BFAB"/>
+ </g><rect x="15" y="148" width="117" height="18" rx="5" fill="#E3F1F6"/><text x="74" y="161" class="s" font-size="10" text-anchor="middle" font-weight="650" fill="#336D87">Opportunity tracked</text>
+</g>
+<g transform="translate(614 111)">
+ <rect width="260" height="178" rx="9" fill="#FFFFFF" stroke="#BCCCD4"/>
+ <rect class="outline" style="animation-delay:-4.8s" x="1" y="1" width="258" height="176" rx="9" fill="none" stroke="#238B96" stroke-width="2"/>
+ <path d="M0 38h260" stroke="#D7E2E8"/>
+ <rect x="13" y="12" width="24" height="16" rx="4" fill="#E1F3F0"/><text x="25" y="23" class="m" font-size="10" text-anchor="middle" fill="#267E79">03</text><text x="45" y="23" class="s" font-size="12" font-weight="700" fill="#213B49">Prepare quote</text>
+ <text x="15" y="61" class="s" font-size="17" font-weight="700" fill="#132B37">Itemized quotation</text>
+ <rect x="15" y="74" width="230" height="66" rx="6" fill="#F3F7FA" stroke="#DDE7EC"/>
+ <text x="26" y="89" class="m" font-size="9" fill="#638391">ITEM</text><text x="230" y="89" text-anchor="end" class="m" font-size="9" fill="#638391">QTY</text><path d="M25 95h210M25 118h210" stroke="#D6E1E8"/>
+ <text x="26" y="110" class="s" font-size="11" fill="#273D49">Sample service</text><text x="228" y="110" text-anchor="end" class="s" font-size="11" fill="#273D49">1</text>
+ <text x="26" y="132" class="s" font-size="11" fill="#273D49">Sample add-on</text><text x="228" y="132" text-anchor="end" class="s" font-size="11" fill="#273D49">2</text>
+ <rect x="15" y="148" width="123" height="18" rx="5" fill="#E5F0FC"/><text x="76" y="161" class="s" font-size="10" text-anchor="middle" font-weight="650" fill="#3D6D9A">Revisions tracked</text>
+</g>
+<path d="M26 307h848" stroke="#C3D5DF"/>
+<g class="m" font-size="10" font-weight="600" fill="#47717C"><text x="27" y="329">NEXT.JS 15 · TYPESCRIPT</text><text x="450" y="329" text-anchor="middle">ROLE-BASED ACCESS CONTROL</text><text x="873" y="329" text-anchor="end">MONGODB ATLAS · VERCEL</text></g>
+<text x="27" y="347" class="s" font-size="9" fill="#6F8590">Conceptual workflow illustration using fictional data, not a live screenshot.</text></g>
+<rect x="1" y="1" width="898" height="356" rx="12" fill="none" stroke="#A6BBC6" stroke-width="2"/>
+</svg>
