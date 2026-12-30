@@ -4,10 +4,10 @@
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero.png">
     <img src="assets/studio/hero.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Original animated 3D developer workstation with a Python code editor, web application dashboard, API-connected database, and neural network."/>
   </picture>
-  <br/>
-  <a href="https://portfolio-akashh.vercel.app/"><b>Portfolio ↗</b></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/akash-h-/"><b>LinkedIn ↗</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/ak-as-h?tab=repositories"><b>Repositories ↗</b></a>
+  <br/><br/>
+  <a href="https://portfolio-akashh.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-portfolio.png"><img src="assets/studio/nav-portfolio.webp" width="31%" alt="Portfolio — explore my work"/></picture></a>
+  <a href="https://www.linkedin.com/in/akash-h-/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-linkedin.png"><img src="assets/studio/nav-linkedin.webp" width="31%" alt="LinkedIn — connect with me"/></picture></a>
+  <a href="https://github.com/ak-as-h?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-repositories.png"><img src="assets/studio/nav-repositories.webp" width="31%" alt="Repositories — browse my code"/></picture></a>
 </div>
 
 ## About me
@@ -78,6 +78,5 @@ Build and edit résumés with real-time previews and PDF export.<br>
 ---
 
 <div align="center">
-  <b>Building practical software. Exploring intelligent systems.</b><br>
-  <a href="https://portfolio-akashh.vercel.app/">Portfolio ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/akash-h-/">Let's connect ↗</a>
+  <b>Building practical software. Exploring intelligent systems.</b>
 </div>

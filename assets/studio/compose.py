@@ -31,17 +31,15 @@ def hero(i):
     rule(d,(505,0),(505,h),'#2A3B56',2)
     txt(d,(35,33),'A H  /  ENGINEERING STUDIO',19,ORANGE,b=True,mono=True)
     rule(d,(35,70),(465,70),BORDER)
-    txt(d,(35,115),'Akash',83,INK,serif=True)
-    txt(d,(35,200),'H.',83,INK,serif=True)
-    d.rectangle((37,302,112,308),fill=ORANGE)
-    txt(d,(35,329),'Full Stack Developer',32,INK,b=True)
-    txt(d,(35,372),'Python · AI engineering',26,BLUE,b=True)
-    txt(d,(35,431),'Building practical software.',24,DIM)
-    txt(d,(35,463),'Exploring intelligent systems.',24,DIM)
+    txt(d,(35,134),'Akash H',83,INK,serif=True)
+    d.rectangle((37,246,112,252),fill=ORANGE)
+    txt(d,(35,277),'Full Stack Developer',33,INK,b=True)
+    txt(d,(35,323),'Python · AI engineering',26,BLUE,b=True)
+    txt(d,(35,398),'Building practical software.',24,DIM)
+    txt(d,(35,433),'Exploring intelligent systems.',24,DIM)
     rule(d,(35,515),(465,515),BORDER)
     txt(d,(35,535),'REACH US BUSINESS HUB',18,INK,mono=True)
-    txt(d,(535,30),'FIG 01  /  DEVELOPER WORKSTATION',17,WHITE,mono=True)
-    txt(d,(1070,60),'PYTHON · WEB · DATA · AI',13,GRAY,mono=True,anchor='ra')
+    txt(d,(1070,33),'PYTHON · WEB · DATA · AI',15,GRAY,mono=True,anchor='ra')
     rule(d,(535,516),(1070,516),'#364660')
     txt(d,(535,537),'THIRUVANANTHAPURAM · INDIA',16,WHITE,mono=True)
     dots(d,980,544,i//12,ORANGE)
@@ -152,8 +150,56 @@ def languages(i):
     rule(d,(35+int((i/48)*1030),139),(35+int((i/48)*1030),191),NAVY,2)
     txt(d,(35,357),'Public non-fork repository code bytes · snapshot, not a skills rating.',18,DIM)
     return im
+def navigation(i,kind):
+    labels={
+      'portfolio':('Portfolio','Explore my work','01'),
+      'linkedin':('LinkedIn','Connect with me','02'),
+      'repositories':('Repositories','Browse my code','03')
+    }
+    title,subtitle,num=labels[kind]
+    w,h=360,142
+    im=canvas(w,h,PAPER);d=ImageDraw.Draw(im)
+    d.rounded_rectangle((1,1,w-2,h-2),radius=15,fill=NAVY,outline=BORDER,width=2)
+    # Blue glass tile, white icon and a restrained traveling light along the edge.
+    x0,y0=16,24
+    d.rounded_rectangle((x0+4,y0+5,x0+79,y0+80),radius=13,fill='#050B17',outline='#132944',width=1)
+    for q in range(75):
+        fraction=q/74
+        col=tuple(round(a+(b-a)*fraction) for a,b in zip((32,65,120),(14,25,49)))
+        d.line((x0+3,y0+3+q,x0+75,y0+3+q),fill=col,width=1)
+    d.rounded_rectangle((x0,y0,x0+78,y0+78),radius=13,outline=BLUE,width=2)
+    if kind=='portfolio':
+        d.rounded_rectangle((x0+14,y0+18,x0+64,y0+56),radius=5,outline=WHITE,width=3)
+        rule(d,(x0+14,y0+28),(x0+64,y0+28),ORANGE,2)
+        for k in range(3):d.ellipse((x0+20+k*6,y0+22,x0+23+k*6,y0+25),fill=ORANGE)
+        rule(d,(x0+24,y0+36),(x0+42,y0+36),WHITE,3)
+        rule(d,(x0+24,y0+44),(x0+52,y0+44),GRAY,3)
+        rule(d,(x0+24,y0+50),(x0+37,y0+50),GRAY,2)
+    elif kind=='linkedin':
+        d.rounded_rectangle((x0+17,y0+17,x0+61,y0+61),radius=6,fill=BLUE)
+        txt(d,(x0+39,y0+39),'in',36,WHITE,b=True,anchor='mm')
+    else:
+        for (xx,yy) in [(24,20),(24,59),(56,23)]:d.ellipse((x0+xx-6,y0+yy-6,x0+xx+6,y0+yy+6),outline=WHITE,width=3)
+        rule(d,(x0+24,y0+26),(x0+24,y0+53),WHITE,3)
+        rule(d,(x0+56,y0+29),(x0+56,y0+40),ORANGE,3)
+        rule(d,(x0+56,y0+40),(x0+24,y0+49),ORANGE,3)
+    txt(d,(112,23),title,29,WHITE,b=True)
+    txt(d,(112,63),subtitle,19,DIM)
+    txt(d,(112,102),'OPEN  /  '+num,14,ORANGE,mono=True)
+    # Arrow drawn directly instead of relying on a font glyph.
+    shift=2*math.sin(i*2*math.pi/40)
+    xo=318+shift;yo=34-shift
+    rule(d,(xo-9,yo+9),(xo+8,yo-8),ORANGE,3)
+    rule(d,(xo+8,yo-8),(xo+8,yo+1),ORANGE,3)
+    rule(d,(xo-1,yo-8),(xo+8,yo-8),ORANGE,3)
+    dx=16+(w-32)*i/40
+    d.rounded_rectangle((max(16,dx-13),h-10,min(w-16,dx+13),h-7),radius=2,fill=ORANGE)
+    return im
 if __name__ == "__main__":
     save('hero',[hero(i) for i in range(72)],40)
+    if "--navigation" in sys.argv:
+        for key in ("portfolio","linkedin","repositories"):
+            save("nav-"+key,[navigation(i,key) for i in range(40)],50)
     if "--hero-only" not in sys.argv:
         save('journey',[timeline(i) for i in range(48)],45)
         save('stack',[stack(i) for i in range(48)],55)
