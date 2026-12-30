@@ -24,12 +24,14 @@ I'm a **Full Stack Developer using Python at Reach Us Business Hub**, based in T
 
 <sub>Also working with JavaScript, SQL, HTML, CSS and Material UI.</sub>
 
-## Featured projects
+## Featured project
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="48%" valign="top">
 <a href="https://industrial-intelligence-os.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/vyron-clean.png"><img src="assets/studio/vyron-clean.webp" width="100%" alt="VYRON CRM — conceptual animated sales workflow"/></picture></a>
+</td>
+<td width="52%" valign="top">
 <h3>VYRON CRM</h3>
 Multi-user customer relationship management platform with sales pipelines, quotations and reporting.
 <br/><br/>
@@ -38,17 +40,6 @@ Next.js App Router · TypeScript · MongoDB Atlas<br/>
 Server-side RBAC across four roles, HttpOnly sessions, scrypt password hashing, lead conversion and revision-tracked quotations.
 <br/><br/>
 <a href="https://industrial-intelligence-os.vercel.app/"><b>Live demo ↗</b></a> · <a href="https://github.com/ak-as-h/Industrial-Intelligence-OS">Source & architecture ↗</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://solitudeai.vercel.app/"><img src="assets/studio/solitude-actual.webp" width="100%" alt="Actual screenshot of the public Solitude wellness application homepage"/></a>
-<h3>Solitude</h3>
-AI-assisted mental wellness application with conversational support, mood tracking, breathing exercises and voice interaction.
-<br/><br/>
-<b>Engineering</b><br/>
-React · Next.js · Supabase · Ollama<br/>
-LLM-integrated chat, database-backed wellness features and a responsive user experience.
-<br/><br/>
-<a href="https://solitudeai.vercel.app/"><b>Live demo ↗</b></a>
 </td>
 </tr>
 </table>
