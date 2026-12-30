@@ -1,0 +1,158 @@
+"""Compose the original SceneKit motion scenes and designed profile artwork.
+Usage: python compose.py <rendered-frame-dir> <public-language-json> <public-contributions-html>
+"""
+from PIL import Image,ImageDraw,ImageFont
+import pathlib,sys,math,json,re,datetime,collections,numpy as np
+OUT=pathlib.Path(__file__).parent; FRAMES=pathlib.Path(sys.argv[1])
+PAPER='#f2eee5'; PALE='#e5e0d6'; NAVY='#121a29'; INK='#142032'; DIM='#526070'; BLUE='#234dbe'; ORANGE='#cf582f'; MINT='#74dbbd'; WHITE='#f5f1e8'; BORDER='#ccc6bb'; GRAY='#91a5bf'
+SUP='/System/Library/Fonts/Supplemental/'
+def font(n,b=False,mono=False,serif=False):
+    return ImageFont.truetype('/System/Library/Fonts/Menlo.ttc' if mono else SUP+('Georgia.ttf' if serif else 'Arial Bold.ttf' if b else 'Arial.ttf'),n)
+def txt(d,p,s,n=24,c=INK,b=False,mono=False,serif=False,anchor=None):d.text(p,s,font=font(n,b,mono,serif),fill=c,anchor=anchor)
+def rule(d,a,b,c=BORDER,w=1):d.line([a,b],fill=c,width=w)
+def canvas(w,h,c=PAPER):return Image.new('RGB',(w,h),c)
+def frame(name,i):return Image.open(FRAMES/f'{name}-{i:03}.png').convert('RGB')
+def dots(d,x,y,i,c=ORANGE):
+    for k in range(6):
+        color=c if k==i%6 else BORDER;d.ellipse((x+k*15,y,x+k*15+6,y+6),fill=color)
+def save(name,arr,dur=50):
+    arr[0].save(OUT/f'{name}.webp',save_all=True,append_images=arr[1:],duration=dur,loop=0,quality=84,method=4)
+    arr[0].save(OUT/f'{name}.png');print(name,len(arr),(OUT/f'{name}.webp').stat().st_size,flush=True)
+def hero(i):
+    w,h=1100,580;im=canvas(w,h);d=ImageDraw.Draw(im)
+    # Two-tone editorial cover, branded border/caption.
+    d.rectangle((506,0,w,h),fill=NAVY)
+    shot=frame('hero',i)
+    # SceneKit background sampled to avoid visible seams
+    scene_bg=shot.getpixel((0,0));d.rectangle((506,0,w,h),fill=scene_bg)
+    im.paste(shot.resize((594,594),Image.Resampling.LANCZOS),(506,0))
+    d=ImageDraw.Draw(im)
+    txt(d,(35,33),'A H  /  ENGINEERING STUDIO',19,ORANGE,b=True,mono=True)
+    rule(d,(35,70),(465,70),BORDER)
+    txt(d,(35,115),'Akash',83,INK,serif=True)
+    txt(d,(35,200),'H.',83,INK,serif=True)
+    d.rectangle((37,302,112,308),fill=ORANGE)
+    txt(d,(35,329),'Full Stack Developer',32,INK,b=True)
+    txt(d,(35,372),'Python · AI engineering',26,BLUE,b=True)
+    txt(d,(35,431),'Building practical software.',24,DIM)
+    txt(d,(35,463),'Exploring intelligent systems.',24,DIM)
+    rule(d,(35,515),(465,515),BORDER)
+    txt(d,(35,535),'REACH US BUSINESS HUB',18,INK,mono=True)
+    txt(d,(535,30),'FIG 01  /  THE DIGITAL ENGINE',17,WHITE,mono=True)
+    txt(d,(1070,60),'INTERFACE · DATA · INTELLIGENCE',13,GRAY,mono=True,anchor='ra')
+    rule(d,(535,516),(1070,516),'#364660')
+    txt(d,(535,537),'THIRUVANANTHAPURAM · INDIA',16,WHITE,mono=True)
+    dots(d,980,544,i//12,ORANGE)
+    return im
+def timeline(i):
+    w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(30,25),'01 / CAREER JOURNEY',19,ORANGE,b=True,mono=True)
+    txt(d,(30,54),'The path so far — and what comes next.',41,INK,serif=True)
+    rule(d,(30,116),(1070,116),BORDER)
+    items=[(142,'2022–2026','B.Tech / CSE','John Cox Memorial','CSI Institute of Technology',BLUE),
+          (414,'JUNE 2026','MEAN/MERN Stack','Developer Intern','Luminar Technolab',BLUE),
+          (686,'CURRENT','Full Stack','Developer','Reach Us Business Hub',BLUE),
+          (957,'NEXT FOCUS','AI Engineering','LLMs · Automation','Intelligent agents',ORANGE)]
+    rule(d,(142,181),(686,181),BLUE,4)
+    for x in range(690,955,18):rule(d,(x,181),(x+11,181),ORANGE,3)
+    px=142+(957-142)*(i/48);d.ellipse((px-9,172,px+9,190),fill=ORANGE)
+    for x,date,title,s1,s2,col in items:
+        d.ellipse((x-13,168,x+13,194),fill=PAPER,outline=col,width=4);d.ellipse((x-4,177,x+4,185),fill=col)
+        txt(d,(x,144),date,18,col,b=True,mono=True,anchor='mm')
+        txt(d,(x,234),title,23,INK,b=True,anchor='mm')
+        txt(d,(x,267),s1,19,INK if x in (414,686) else DIM,b=x in (414,686),anchor='mm')
+        txt(d,(x,300),s2,18,DIM,anchor='mm')
+    rule(d,(30,344),(1070,344),BORDER);txt(d,(30,358),'FOUNDATIONS  →  EXPERIENCE  →  INTELLIGENT SOFTWARE',17,DIM,mono=True)
+    return im
+def stack(i):
+    w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(30,25),'02 / TECHNOLOGIES',19,ORANGE,b=True,mono=True)
+    txt(d,(30,54),'My engineering toolkit.',42,INK,serif=True)
+    rule(d,(30,116),(1070,116),BORDER)
+    blocks=[('01','INTERFACE','React / Next.js','TypeScript','Tailwind CSS'),('02','LOGIC','Python / Node.js','Express','REST APIs'),('03','DATA','Supabase / PostgreSQL','MongoDB','Firebase'),('04','AI','Ollama / LLMs','TensorFlow','OpenCV')]
+    for k,(num,title,a,b,c) in enumerate(blocks):
+        x=30+k*266;active=(i//12)%4==k
+        if k:rule(d,(x-12,136),(x-12,323),BORDER)
+        txt(d,(x,138),num,17,ORANGE if active else BLUE,mono=True)
+        txt(d,(x,169),title,26,INK,b=True)
+        rule(d,(x,213),(x+225,213),ORANGE if active else BLUE,4 if active else 1)
+        txt(d,(x,233),a,20,INK,b=True)
+        txt(d,(x,264),b,20,DIM)
+        txt(d,(x,294),c,20,DIM)
+    d.rectangle((0,342,w,h),fill=NAVY);txt(d,(30,357),'DEPLOY   /   Git · GitHub · Vercel · Linux',21,WHITE,mono=True)
+    return im
+pjs=[('vyron','VYRON CRM','Sales and quotation','Next.js · MongoDB','01'),
+('oakridge','Oakridge','School management','Next.js · Supabase','02'),
+('grocery','Smart Grocery OS','Retail operations','React · PostgreSQL','03'),
+('solitude','Solitude','AI-assisted wellness','Next.js · Ollama','04'),
+('freshkeep','FreshKeep','Expiry & inventory','React · REST API','05'),
+('resume','Resume Builder','Documents & PDF','React · jsPDF','06')]
+def project(i,p):
+    name,title,desc,tech,num=p;w,h=600,435;im=canvas(w,h);d=ImageDraw.Draw(im)
+    scene=frame(name,i); sc=scene.getpixel((0,0));d.rectangle((0,0,w,286),fill=sc)
+    # Crop empty vertical margins while keeping the full object and place central scene.
+    tile=scene.crop((0,48,390,342)).resize((390,294),Image.Resampling.LANCZOS)
+    im.paste(tile,(105,0))
+    d=ImageDraw.Draw(im)
+    txt(d,(23,20),'STUDY / '+num,15,WHITE,mono=True)
+    txt(d,(577,244),'3D / MOTION',14,GRAY,mono=True,anchor='ra')
+    d.rectangle((0,286,w,h),fill=PAPER)
+    d.rectangle((22,308,29,342),fill=ORANGE)
+    txt(d,(42,302),title,37,INK,serif=True)
+    txt(d,(42,350),desc,24,DIM)
+    txt(d,(42,392),tech,19,BLUE,b=True)
+    txt(d,(576,393),'EXPLORE',15,ORANGE,b=True,mono=True,anchor='ra')
+    return im
+def contributions(i):
+    html=pathlib.Path(sys.argv[3]).read_text()
+    dates={id:dt for dt,id in re.findall(r'data-date="(\d{4}-\d{2}-\d{2})" id="([^"]+)"',html)}
+    counts={}
+    for id,v in re.findall(r'<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)</tool-tip>',html):
+        m=re.match(r'(No|[\d,]+) contributions? on',v.strip())
+        if id in dates and m:counts[dates[id]]=0 if m[1]=='No' else int(m[1].replace(',',''))
+    end=datetime.date.fromisoformat(max(counts));start=end-datetime.timedelta(days=111)
+    values=[sum(counts.get((start+datetime.timedelta(days=j)).isoformat(),0) for j in range(k*7,k*7+7)) for k in range(16)]
+    maxv=max(values) or 1
+    w,h=1100,440;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(30,25),'04 / PUBLIC GITHUB ACTIVITY',19,ORANGE,b=True,mono=True)
+    txt(d,(30,54),'The rhythm of building.',42,INK,serif=True);rule(d,(30,116),(1070,116),BORDER)
+    txt(d,(35,149),str(sum(values)),89,BLUE,serif=True)
+    txt(d,(35,252),'contributions shown',24,INK,b=True);txt(d,(35,289),'last 16 weeks',22,DIM)
+    txt(d,(35,330),f'Peak week / {maxv}',22,ORANGE,b=True)
+    x0=370;base=354
+    for q in (0,.25,.5,.75,1):y=base-186*q;rule(d,(x0,y),(1065,y),BORDER)
+    for k,n in enumerate(values):
+        x=x0+k*42;y=base-max(2,n/maxv*186);col=ORANGE if i//3%16==k else BLUE
+        d.rounded_rectangle((x,y,x+23,base),radius=2,fill=col)
+        d.polygon([(x,y),(x+8,y-5),(x+31,y-5),(x+23,y)],fill='#eb9266' if col==ORANGE else '#6484dc')
+        d.polygon([(x+23,y),(x+31,y-5),(x+31,base-5),(x+23,base)],fill='#8c3a22' if col==ORANGE else '#19387f')
+        if n:txt(d,(x+15,y-13),str(n),16,DIM,b=True,anchor='mb')
+    txt(d,(x0,374),start.strftime('%b %d'),18,DIM);txt(d,(1065,374),end.strftime('%b %d, %Y'),18,DIM,anchor='ra')
+    txt(d,(35,409),'PUBLIC PROFILE SNAPSHOT · WEEKLY COUNTS',15,DIM,mono=True)
+    return im
+def languages(i):
+    data=json.load(open(sys.argv[2]));counts=collections.Counter()
+    for r in data['data']['user']['repositories']['nodes']:
+        for edge in r['languages']['edges']:counts[edge['node']['name']]+=edge['size']
+    total=sum(counts.values());items=counts.most_common(5);more=total-sum(c for _,c in items)
+    if more:items.append(('Other',more))
+    w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(30,25),'05 / LANGUAGE FOOTPRINT',19,ORANGE,b=True,mono=True)
+    txt(d,(30,54),'What my public code is made of.',42,INK,serif=True)
+    rule(d,(30,116),(1070,116),BORDER)
+    cols=[BLUE,'#dc6c3d','#418d80','#7796c8','#9b6d9b','#c5bfb3']
+    x=35
+    for k,(name,v) in enumerate(items):
+        width=round(v/total*1030);d.rectangle((x,145,x+width,185),fill=cols[k]);x+=width
+    for k,(name,v) in enumerate(items):
+        x=35+k%3*350;y=220+k//3*70
+        d.rectangle((x,y+3,x+16,y+19),fill=cols[k]);txt(d,(x+27,y),name,24,INK,b=True);txt(d,(x+27,y+32),f'{v/total*100:.1f}%',22,DIM,mono=True)
+    rule(d,(35+int((i/48)*1030),139),(35+int((i/48)*1030),191),NAVY,2)
+    txt(d,(35,357),'Public non-fork repository code bytes · snapshot, not a skills rating.',18,DIM)
+    return im
+save('hero',[hero(i) for i in range(72)],40)
+save('journey',[timeline(i) for i in range(48)],45)
+save('stack',[stack(i) for i in range(48)],55)
+for p in pjs:save(p[0],[project(i,p) for i in range(40)],50)
+save('contributions',[contributions(i) for i in range(48)],55)
+save('languages',[languages(i) for i in range(48)],55)
