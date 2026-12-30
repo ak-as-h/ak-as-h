@@ -1,8 +1,8 @@
-<!-- Engineering Studio: original 3D scenes rendered with SceneKit; motion artwork stored in assets/studio. -->
+<!-- Original 3D scenes rendered with SceneKit; motion artwork stored in assets/studio. -->
 <div align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/studio/hero-mobile.png"><source media="(max-width: 600px)" srcset="assets/studio/hero-mobile.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-connected.png">
-    <img src="assets/studio/hero-connected.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Animated 3D developer workstation with a larger Python editor and a continuous data-flow animation connecting the API, database, AI network, and dashboard."/>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/studio/hero-final-mobile.png"><source media="(max-width: 600px)" srcset="assets/studio/hero-final-mobile.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-final.png">
+    <img src="assets/studio/hero-final.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Animated 3D developer workstation with a larger Python editor and a continuous data-flow animation connecting the API, database, AI network, and dashboard."/>
   </picture>
 </div>
 

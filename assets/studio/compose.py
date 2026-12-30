@@ -40,14 +40,12 @@ def hero(i):
     im.paste(art,(518,63))
     d=ImageDraw.Draw(im)
     rule(d,(505,0),(505,h),BORDER,2)
-    txt(d,(35,33),'A H  /  ENGINEERING STUDIO',19,ORANGE,b=True,mono=True)
-    rule(d,(35,70),(465,70),BORDER)
-    txt(d,(35,134),'Akash H',83,INK,serif=True)
-    d.rectangle((37,246,112,252),fill=ORANGE)
-    txt(d,(35,277),'Full Stack Developer',33,INK,b=True)
-    txt(d,(35,323),'Python · AI engineering',26,BLUE,b=True)
-    txt(d,(35,398),'Building practical software.',24,DIM)
-    txt(d,(35,433),'Exploring intelligent systems.',24,DIM)
+    txt(d,(35,95),'Akash H',83,INK,serif=True)
+    d.rectangle((37,207,112,213),fill=ORANGE)
+    txt(d,(35,246),'Full Stack Developer',33,INK,b=True)
+    txt(d,(35,292),'Python · AI engineering',26,BLUE,b=True)
+    txt(d,(35,374),'Building practical software.',24,DIM)
+    txt(d,(35,409),'Exploring intelligent systems.',24,DIM)
     rule(d,(35,515),(465,515),BORDER)
     txt(d,(35,535),'REACH US BUSINESS HUB',18,INK,mono=True)
     txt(d,(1070,33),'PYTHON · WEB · DATA · AI',15,GRAY,mono=True,anchor='ra')
@@ -204,14 +202,13 @@ def mobile_hero(i):
     w,h=680,800
     shot=frame('hero',i); scene_bg=shot.getpixel((0,0))
     im=canvas(w,h,scene_bg);d=ImageDraw.Draw(im)
-    txt(d,(34,28),'ENGINEERING STUDIO',23,ORANGE,mono=True,b=True)
-    rule(d,(34,72),(646,72),BORDER,2)
-    txt(d,(34,95),'Akash H',83,INK,serif=True)
-    txt(d,(34,199),'Full Stack Developer',40,INK,b=True)
-    txt(d,(34,251),'Python · AI engineering',33,BLUE,b=True)
+    txt(d,(34,43),'Akash H',83,INK,serif=True)
+    d.rectangle((36,144,104,150),fill=ORANGE)
+    txt(d,(34,171),'Full Stack Developer',40,INK,b=True)
+    txt(d,(34,222),'Python · AI engineering',33,BLUE,b=True)
     scale=shot.width/700
     art=shot.crop(tuple(round(n*scale) for n in (43,126,658,610))).resize((650,447),Image.Resampling.LANCZOS)
-    im.paste(art,(15,286))
+    im.paste(art,(15,264))
     d=ImageDraw.Draw(im);rule(d,(34,742),(646,742),BORDER,2)
     txt(d,(34,761),'Reach Us Business Hub',28,INK,b=True)
     return im
@@ -346,7 +343,7 @@ def vyron_feature(i,mobile=False):
     return im
 if __name__ == "__main__":
     if "--navigation-only" not in sys.argv:
-        save('hero-connected',[hero(i) for i in range(72)],65)
+        save('hero-final',[hero(i) for i in range(72)],65)
     if "--navigation" in sys.argv or "--navigation-only" in sys.argv:
         for key in ("portfolio","linkedin","repositories"):
             save("nav-"+key+"-graphite",[navigation(i,key) for i in range(40)],50)
