@@ -25,7 +25,8 @@ def hero(i):
     shot=frame('hero',i)
     # SceneKit background sampled to avoid visible seams
     scene_bg=shot.getpixel((0,0));d.rectangle((506,0,w,h),fill=scene_bg)
-    im.paste(shot.resize((594,594),Image.Resampling.LANCZOS),(506,0))
+    art=shot.crop((55,150,645,600)).resize((570,435),Image.Resampling.LANCZOS)
+    im.paste(art,(518,77))
     d=ImageDraw.Draw(im)
     rule(d,(505,0),(505,h),'#2A3B56',2)
     txt(d,(35,33),'A H  /  ENGINEERING STUDIO',19,ORANGE,b=True,mono=True)
@@ -39,8 +40,8 @@ def hero(i):
     txt(d,(35,463),'Exploring intelligent systems.',24,DIM)
     rule(d,(35,515),(465,515),BORDER)
     txt(d,(35,535),'REACH US BUSINESS HUB',18,INK,mono=True)
-    txt(d,(535,30),'FIG 01  /  THE DIGITAL ENGINE',17,WHITE,mono=True)
-    txt(d,(1070,60),'INTERFACE · DATA · INTELLIGENCE',13,GRAY,mono=True,anchor='ra')
+    txt(d,(535,30),'FIG 01  /  DEVELOPER WORKSTATION',17,WHITE,mono=True)
+    txt(d,(1070,60),'PYTHON · WEB · DATA · AI',13,GRAY,mono=True,anchor='ra')
     rule(d,(535,516),(1070,516),'#364660')
     txt(d,(535,537),'THIRUVANANTHAPURAM · INDIA',16,WHITE,mono=True)
     dots(d,980,544,i//12,ORANGE)
@@ -151,9 +152,11 @@ def languages(i):
     rule(d,(35+int((i/48)*1030),139),(35+int((i/48)*1030),191),NAVY,2)
     txt(d,(35,357),'Public non-fork repository code bytes · snapshot, not a skills rating.',18,DIM)
     return im
-save('hero',[hero(i) for i in range(72)],40)
-save('journey',[timeline(i) for i in range(48)],45)
-save('stack',[stack(i) for i in range(48)],55)
-for p in pjs:save(p[0],[project(i,p) for i in range(40)],50)
-save('contributions',[contributions(i) for i in range(48)],55)
-save('languages',[languages(i) for i in range(48)],55)
+if __name__ == "__main__":
+    save('hero',[hero(i) for i in range(72)],40)
+    if "--hero-only" not in sys.argv:
+        save('journey',[timeline(i) for i in range(48)],45)
+        save('stack',[stack(i) for i in range(48)],55)
+        for p in pjs:save(p[0],[project(i,p) for i in range(40)],50)
+        save('contributions',[contributions(i) for i in range(48)],55)
+        save('languages',[languages(i) for i in range(48)],55)

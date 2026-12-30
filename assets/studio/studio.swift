@@ -57,42 +57,119 @@ func save(_ renderer:SCNRenderer,_ name:String,_ i:Int,_ dims:Int) {
     let data=NSBitmapImageRep(data:img.tiffRepresentation!)!.representation(using:.png,properties:[:])!
     try! data.write(to:URL(fileURLWithPath:"\(out)/\(name)-\(String(format:"%03d",i)).png"))
 }
+// Generated, conceptual screen textures: no project credentials or actual customer data.
+func screenTexture(_ code: Bool, _ i: Int)->NSImage {
+    let w:CGFloat=640, h:CGFloat=400
+    let img=NSImage(size:NSSize(width:w,height:h))
+    img.lockFocus()
+    NSColor(srgbRed:0.027,green:0.046,blue:0.09,alpha:1).setFill()
+    NSBezierPath(rect:NSRect(x:0,y:0,width:w,height:h)).fill()
+    func rect(_ x:CGFloat,_ y:CGFloat,_ ww:CGFloat,_ hh:CGFloat,_ col:NSColor,_ radius:CGFloat=3){
+        col.setFill()
+        NSBezierPath(roundedRect:NSRect(x:x,y:h-y-hh,width:ww,height:hh),xRadius:radius,yRadius:radius).fill()
+    }
+    func text(_ x:CGFloat,_ y:CGFloat,_ value:String,_ sz:CGFloat,_ color:NSColor,_ bold:Bool=false) {
+        let f=bold ? NSFont.monospacedSystemFont(ofSize:sz,weight:.semibold) : NSFont.monospacedSystemFont(ofSize:sz,weight:.regular)
+        (value as NSString).draw(at:NSPoint(x:x,y:h-y-sz-3),withAttributes:[.font:f,.foregroundColor:color])
+    }
+    rect(0,0,w,44,graphite,0)
+    for j in 0..<3{rect(CGFloat(j)*25+16,15,14,14,[copper,cobalt,pearl][j],7)}
+    text(115,9,code ? "app.py  —  PYTHON" : "BUILD  /  WEB APP",21,pearl,true)
+    if code {
+        rect(0,45,55,355,graphite,0)
+        let lines:[(String,NSColor)]=[
+            ("def build_app(request):",ice),
+            ("    data = validate(request)",pearl),
+            ("    result = service.run(data)",pearl),
+            ("    return result",mint),
+            ("",pearl),
+            ("# API  →  DATABASE",copper),
+            ("status = \"ready\"",ice)
+        ]
+        let active=Int((CGFloat(i)/72)*CGFloat(lines.count))%lines.count
+        for (j,line) in lines.enumerated() {
+            text(17,63+CGFloat(j)*39,String(j+1),19,ice)
+            if j==active{rect(59,57+CGFloat(j)*39,560,36,NSColor(srgbRed:0.08,green:0.16,blue:0.27,alpha:1),4)}
+            text(68,63+CGFloat(j)*39,line.0,21,line.1)
+        }
+        if (i/7)%2==0 {rect(68+CGFloat(lines[active].0.count)*12.6,86+CGFloat(active)*39,13,3,copper,0)}
+        rect(52,359,588,41,cobalt,0);text(67,367,"✓ API CONNECTED   •   DEV",19,pearl,true)
+    } else {
+        rect(18,63,604,50,graphite,6);text(35,75,"SYSTEM OVERVIEW",23,pearl,true)
+        for j in 0..<3 {
+            let x=18+CGFloat(j)*205
+            rect(x,132,190,67,graphite,6)
+            text(x+12,143,["API","DATA","AI"][j],19,ice,true)
+            rect(x+12,181,166,5,[copper,cobalt,mint][j],2)
+        }
+        rect(18,217,604,163,graphite,8)
+        for j in 0..<9{
+            let v:CGFloat=[54,77,45,102,80,119,92,132,124][j]+6*sin(CGFloat(i)*2*CGFloat.pi/72+CGFloat(j))
+            rect(38+CGFloat(j)*63,359-v,38,v,j%2==0 ? cobalt:copper,3)
+        }
+    }
+    img.unlockFocus()
+    return img
+}
+func monitor(_ parent:SCNNode,_ x:CGFloat,_ y:CGFloat,_ z:CGFloat,_ w:CGFloat,_ h:CGFloat,_ yaw:CGFloat,_ initial:NSImage)->SCNMaterial {
+    let group=SCNNode();group.position=SCNVector3(x,y,z);group.eulerAngles.y=yaw;parent.addChildNode(group)
+    _=box(group,0,0,0,w,h,0.17,graphite,0.075,0.72)
+    let panel=SCNPlane(width:w-0.16,height:h-0.16);panel.cornerRadius=0.045
+    let m=SCNMaterial();m.lightingModel = .constant; m.diffuse.contents=initial;panel.materials=[m]
+    let n=SCNNode(geometry:panel);n.position=SCNVector3(0,0,0.096);group.addChildNode(n)
+    _=box(group,0,-h/2-0.30,-0.035,0.15,0.55,0.16,graphite,0.035,0.70)
+    _=box(group,0,-h/2-0.55,0,0.82,0.105,0.54,graphite,0.045,0.6)
+    return m
+}
 func hero(){
-    let (_,root,renderer)=setup(false);stage(root,4.8)
-    // Detailed workstation: a suspended compute core inside a precision-machined cage.
-    let core=SCNNode();root.addChildNode(core);core.position.y=1.24
-    _=box(core,0,0,0,1.65,1.65,1.65,cobalt,0.17,0.65)
-    // six inset chip faces, fine machined fins
-    for i in 0..<7 {
-        _=box(core,CGFloat(i-3)*0.20,0.04,0.84,0.065,1.12,0.045,ice,0.009,0.6)
-        _=box(core,0.84,0.04,CGFloat(i-3)*0.20,0.045,1.12,0.065,ice,0.009,0.6)
-        _=box(core,CGFloat(i-3)*0.20,0.84,0,0.065,0.044,1.12,pearl,0.008,0.5)
+    let (_,root,renderer)=setup(false)
+    let camera=renderer.pointOfView!
+    camera.position=SCNVector3(4.65,3.65,10.8)
+    camera.camera!.orthographicScale=4.65
+    camera.look(at:SCNVector3(0,0.9,0))
+    stage(root,4.8)
+    // Two real 3D monitors, keyboard and a connected database.
+    let coding=monitor(root,-1.12,1.27,-0.47,2.34,1.53,0.05,screenTexture(true,0))
+    let web=monitor(root,1.05,1.04,-0.38,1.64,1.07,-0.13,screenTexture(false,0))
+    let kb=SCNNode();kb.position=SCNVector3(-0.90,-0.15,0.85);root.addChildNode(kb)
+    _=box(kb,0,0,0,1.95,0.09,0.70,graphite,0.05,0.58)
+    for row in 0..<4 {
+        for col in 0..<12 {
+            _=box(kb,CGFloat(col-5)*0.148-0.075,0.06,CGFloat(row-1)*0.147-0.074,0.116,0.035,0.113,col%6==0 ? ice:navy,0.012,0.45)
+        }
     }
-    _=box(core,0,0.88,0,0.65,0.075,0.65,copper,0.05,0.5,true)
-    let r1=ring(root,0,1.24,0,1.66,0.075,copper,0.92,0,0.15)
-    let r2=ring(root,0,1.24,0,1.83,0.055,ice,0.15,0.48,1.05)
-    let r3=ring(root,0,1.24,0,2.02,0.025,graphite,1.1,0.4,-0.55)
-    for i in 0..<4 {
-        let a=CGFloat(i)*CGFloat.pi/2+0.3
-        let x=cos(a)*1.85,z=sin(a)*1.85
-        _=box(root,x,-0.04,z,0.55,0.6,0.55,graphite,0.08,0.55)
-        _=box(root,x,0.28,z,0.31,0.05,0.31, i%2==0 ? copper:ice,0.02,0,true)
-        _=bar(root,SCNVector3(x,0.22,z),SCNVector3(x*0.54,0.25,z*0.54),0.025,ice)
+    _=box(root,0.36,-0.13,1.08,0.40,0.17,0.63,graphite,0.13,0.6)
+    _=box(root,0.36,-0.035,1.19,0.035,0.022,0.10,copper,0.008,0,true)
+    // Cylindrical data stack, API connector and animated flow.
+    for j in 0..<3 {
+        let g=SCNCylinder(radius:0.37,height:0.19);g.materials=[mat(j%2==0 ? cobalt:ice,0.55,0.24)]
+        let n=SCNNode(geometry:g);n.position=SCNVector3(1.58,-0.20+CGFloat(j)*0.22,0.81);root.addChildNode(n)
+        _=ring(root,1.58,-0.095+CGFloat(j)*0.22,0.81,0.31,0.023,copper,0,0,0)
     }
-    let sat=sphere(root,0,1.2,0,0.12,pearl,0.2,true)
-    let sat2=sphere(root,0,1.2,0,0.10,ice,0.15,true)
+    let pathA=SCNVector3(0.38,0.09,0.82),pathB=SCNVector3(1.18,0.14,0.82)
+    _=bar(root,pathA,pathB,0.021,ice)
+    let apiPulse=sphere(root,0.38,0.09,0.82,0.065,copper,0.1,true)
+    // Neural network floats beside both screens above the workstation.
+    let network=SCNNode();network.position=SCNVector3(1.10,2.02,-0.37);root.addChildNode(network)
+    let cols:[[SCNVector3]]=[
+        [SCNVector3(-0.65,-0.16,0),SCNVector3(-0.65,0.24,0)],
+        [SCNVector3(0,-0.31,0),SCNVector3(0,0.03,0),SCNVector3(0,0.37,0)],
+        [SCNVector3(0.62,-0.16,0),SCNVector3(0.62,0.24,0)]
+    ]
+    for j in 0..<2 {for a in cols[j]{for b in cols[j+1]{_=bar(network,a,b,0.013,ice)}}}
+    var nodes:[SCNNode]=[]
+    for (j,col) in cols.enumerated(){for v in col{nodes.append(sphere(network,v.x,v.y,v.z,0.085,j==1 ? copper:cobalt,0.25,true))}}
     for i in 0..<72 {
         let t=CGFloat(i)*2*CGFloat.pi/72
-        core.eulerAngles=SCNVector3(0.13*sin(t),0.17+0.31*sin(t),0.07*sin(t))
-        core.position.y=1.24+0.11*sin(t)
-        r1.eulerAngles=SCNVector3(0.92+0.12*sin(t),0.13*sin(t),0.15)
-        r2.eulerAngles=SCNVector3(0.15,0.48+0.16*cos(t),1.05)
-        r3.eulerAngles=SCNVector3(1.1,0.4+0.2*sin(t),-0.55)
-        sat.position=SCNVector3(1.75*cos(t),1.24+0.9*sin(t),1.3*sin(t))
-        sat2.position=SCNVector3(1.1*cos(t+2),1.24+1.35*sin(t+2),1.15*cos(t+2))
-        save(renderer,"hero",i,560)
+        coding.diffuse.contents=screenTexture(true,i)
+        web.diffuse.contents=screenTexture(false,i)
+        let q=CGFloat(i)/72
+        apiPulse.position=SCNVector3(pathA.x+(pathB.x-pathA.x)*q,pathA.y+(pathB.y-pathA.y)*q,pathA.z)
+        network.position.y=2.02+0.065*sin(t)
+        for (j,n) in nodes.enumerated(){let scale=1+0.18*sin(t+CGFloat(j)*0.9);n.scale=SCNVector3(scale,scale,scale)}
+        save(renderer,"hero",i,700)
     }
-    print("hero rendered")
+    print("Developer workstation rendered")
 }
 func project(_ kind:Int,_ name:String){
     let (_,root,renderer)=setup(true);stage(root)

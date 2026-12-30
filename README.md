@@ -2,7 +2,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero.png">
-    <img src="assets/studio/hero.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Original animated 3D digital engine with orbiting rings, a floating compute core and interface, data and intelligence motifs."/>
+    <img src="assets/studio/hero.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Original animated 3D developer workstation with a Python code editor, web application dashboard, API-connected database, and neural network."/>
   </picture>
   <br/>
   <a href="https://portfolio-akashh.vercel.app/"><b>Portfolio ↗</b></a> &nbsp;·&nbsp;
