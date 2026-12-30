@@ -152,16 +152,16 @@ def languages(i):
     return im
 def navigation(i,kind):
     labels={
-      'portfolio':('Portfolio','Explore my work','01'),
-      'linkedin':('LinkedIn','Connect with me','02'),
-      'repositories':('Repositories','Browse my code','03')
+      'portfolio':('Portfolio','Explore my work'),
+      'linkedin':('LinkedIn','Connect with me'),
+      'repositories':('Repositories','Browse my code')
     }
-    title,subtitle,num=labels[kind]
-    w,h=360,142
+    title,subtitle=labels[kind]
+    w,h=360,112
     im=canvas(w,h,PAPER);d=ImageDraw.Draw(im)
     d.rounded_rectangle((1,1,w-2,h-2),radius=15,fill=NAVY,outline=BORDER,width=2)
     # Blue glass tile, white icon and a restrained traveling light along the edge.
-    x0,y0=16,24
+    x0,y0=16,16
     d.rounded_rectangle((x0+4,y0+5,x0+79,y0+80),radius=13,fill='#050B17',outline='#132944',width=1)
     for q in range(75):
         fraction=q/74
@@ -183,24 +183,22 @@ def navigation(i,kind):
         rule(d,(x0+24,y0+26),(x0+24,y0+53),WHITE,3)
         rule(d,(x0+56,y0+29),(x0+56,y0+40),ORANGE,3)
         rule(d,(x0+56,y0+40),(x0+24,y0+49),ORANGE,3)
-    txt(d,(112,23),title,29,WHITE,b=True)
-    txt(d,(112,63),subtitle,19,DIM)
-    txt(d,(112,102),'OPEN  /  '+num,14,ORANGE,mono=True)
+    txt(d,(112,24),title,29,WHITE,b=True)
+    txt(d,(112,65),subtitle,19,DIM)
     # Arrow drawn directly instead of relying on a font glyph.
     shift=2*math.sin(i*2*math.pi/40)
     xo=318+shift;yo=34-shift
     rule(d,(xo-9,yo+9),(xo+8,yo-8),ORANGE,3)
     rule(d,(xo+8,yo-8),(xo+8,yo+1),ORANGE,3)
     rule(d,(xo-1,yo-8),(xo+8,yo-8),ORANGE,3)
-    dx=16+(w-32)*i/40
-    d.rounded_rectangle((max(16,dx-13),h-10,min(w-16,dx+13),h-7),radius=2,fill=ORANGE)
     return im
 if __name__ == "__main__":
-    save('hero',[hero(i) for i in range(72)],40)
-    if "--navigation" in sys.argv:
+    if "--navigation-only" not in sys.argv:
+        save('hero',[hero(i) for i in range(72)],40)
+    if "--navigation" in sys.argv or "--navigation-only" in sys.argv:
         for key in ("portfolio","linkedin","repositories"):
             save("nav-"+key,[navigation(i,key) for i in range(40)],50)
-    if "--hero-only" not in sys.argv:
+    if "--hero-only" not in sys.argv and "--navigation-only" not in sys.argv:
         save('journey',[timeline(i) for i in range(48)],45)
         save('stack',[stack(i) for i in range(48)],55)
         for p in pjs:save(p[0],[project(i,p) for i in range(40)],50)
