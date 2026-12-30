@@ -3,6 +3,7 @@ Run from any directory with Python 3, pillow, numpy and an authenticated gh CLI.
 GitHub Actions uses its temporary GITHUB_TOKEN; no private repositories are queried.
 """
 from pathlib import Path
+from urllib.parse import quote
 import collections, datetime, hashlib, html, json, re, shutil, subprocess, sys, tempfile, urllib.request
 from PIL import Image
 import compose
@@ -19,12 +20,31 @@ def fetch():
         m=re.match(r'(No|[\d,]+) contributions? on',v.strip())
         if id in dates and m: counts[dates[id]]=0 if m[1]=='No' else int(m[1].replace(',',''))
     if len(counts)<340: raise RuntimeError('Public contribution calendar unavailable; preserving previous charts.')
-    pages=json.loads(subprocess.check_output(['gh','api','graphql','--paginate','--slurp','-f','query='+QUERY],timeout=60))
-    nodes=[]
-    for page in pages:
-        if page.get('errors'):raise RuntimeError('GitHub language query failed')
-        nodes.extend(page['data']['user']['repositories']['nodes'])
-    nodes=[n for n in nodes if n['visibility']=='PUBLIC' and n['name']!=USER]
+    # Check the canonical public project list, then query only those repositories.
+    # Some GitHub App tokens cannot enumerate a user's whole public portfolio via GraphQL;
+    # fall back to REST language endpoints without granting additional permissions.
+    def public_pages(endpoint):
+        return json.loads(subprocess.check_output(
+            ['gh','api',endpoint,'--paginate','--slurp'],timeout=60))
+    public_names={r['name'] for page in public_pages(f'/users/{USER}/repos?type=owner&per_page=100')
+                  for r in page if not r['private'] and not r['fork'] and r['name']!=USER}
+    if not public_names:raise RuntimeError('No public project repositories found; preserving previous charts.')
+    try:
+        pages=json.loads(subprocess.check_output(
+            ['gh','api','graphql','--paginate','--slurp','-f','query='+QUERY],timeout=60))
+        nodes=[]
+        for page in pages:
+            if page.get('errors'):raise RuntimeError('GitHub language query failed')
+            nodes.extend(page['data']['user']['repositories']['nodes'])
+        nodes=[n for n in nodes if n['visibility']=='PUBLIC' and n['name'] in public_names]
+        if {n['name'] for n in nodes}!=public_names:raise RuntimeError('Incomplete GraphQL coverage')
+    except (subprocess.SubprocessError,RuntimeError,KeyError,TypeError,ValueError):
+        nodes=[]
+        for name in sorted(public_names):
+            counts_by_lang=json.loads(subprocess.check_output(
+                ['gh','api',f'/repos/{USER}/{quote(name,safe="")}/languages'],timeout=20))
+            nodes.append({'name':name,'visibility':'PUBLIC','languages':{'edges':[
+                {'size':size,'node':{'name':lang}} for lang,size in counts_by_lang.items()]}})
     counter=collections.Counter()
     for n in nodes:
         for e in n['languages']['edges']:counter[e['node']['name']]+=e['size']
