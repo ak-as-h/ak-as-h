@@ -1,109 +1,83 @@
-<!-- Akash H / Engineering portfolio. Original self-hosted technical illustrations. -->
+<!-- Original motion artwork, generated locally and stored in assets/motion. -->
 <div align="center">
-  <img src="assets/professional-header.svg" width="100%" alt="Akash H — Full Stack Developer. Python, web systems and AI engineering."/>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/hero.png">
+    <img src="assets/motion/hero.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Animated isometric architecture with floating application, intelligence and persistence layers."/>
+  </picture>
   <br/>
   <a href="https://portfolio-akashh.vercel.app/"><b>Portfolio ↗</b></a> &nbsp;·&nbsp;
-  <a href="https://linkedin.com/in/akash-h-/"><b>LinkedIn ↗</b></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/akash-h-/"><b>LinkedIn ↗</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/ak-as-h?tab=repositories"><b>Repositories ↗</b></a>
 </div>
 
-## Profile
+## About me
 
-I am a **Full Stack Developer** based in Thiruvananthapuram, Kerala, working with Python and modern web technologies. I build responsive, database-backed applications and have a strong interest in **AI engineering**, LLM integration and intelligent business automation.
+I'm a **Full Stack Developer using Python at Reach Us Business Hub**, based in Thiruvananthapuram, Kerala. I build database-backed web applications, integrate APIs and create practical business workflows. I'm particularly interested in AI engineering, LLM integration and intelligent automation.
 
-**Focus:** Application development · REST APIs · Database integration · Authentication · AI-assisted systems
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/journey.png"><img src="assets/motion/journey.webp" width="100%" alt="Career path: B.Tech in Computer Science and Engineering, 2022–2026, John Cox Memorial CSI Institute of Technology; current Full Stack Developer at Reach Us Business Hub; next focus AI engineering, LLMs, automation and agents."/></picture>
 
-## Featured system
+## Technical toolkit
 
-<img src="assets/vyron-workflow-case.svg" width="100%" alt="VYRON CRM conceptual workflow: capture customer enquiry, track opportunity, prepare an itemized quotation with revision history. Example fictional data."/>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/stack.png"><img src="assets/motion/stack.webp" width="100%" alt="Frontend: React, Next.js, TypeScript, Tailwind; backend: Python, Node.js, Express, REST APIs; data: Supabase, PostgreSQL, MongoDB, Firebase; AI: Ollama, LLM integration, TensorFlow, OpenCV; deployment: Git, GitHub, Vercel, Linux."/></picture>
 
-### VYRON CRM
-
-A multi-user CRM prototype for managing customer enquiries, sales opportunities, quotations, tasks and reporting. Features include role-scoped data access, persisted records and revision-tracked quotations.
-
-**Technical architecture**
-
-| Layer | Implementation |
-| :--- | :--- |
-| Application | Next.js (App Router), React, TypeScript, Tailwind CSS |
-| Backend | Server-side API routes and role-based authorization |
-| Database | MongoDB Atlas |
-| Deployment | Vercel |
-
-[**View application ↗**](https://industrial-intelligence-os.vercel.app) &nbsp;·&nbsp; [Source code and documentation ↗](https://github.com/ak-as-h/Industrial-Intelligence-OS)
+<sub>Also working with JavaScript, SQL, HTML, CSS and Material UI.</sub>
 
 ## Selected projects
+
+<sub>Illustrated project workflows · Select a card to explore the live application.</sub>
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://oakridge-school-management-system.vercel.app"><img src="assets/technical-oakridge.svg" width="100%" alt="Oakridge School Management — technical overview"/></a><br/>
-<b>Oakridge School Management</b><br/>
-Role-specific portals for staff, students and parents, with attendance, examination and academic workflows.<br/><br/>
-<sub>Next.js · TypeScript · Supabase</sub><br/>
-<a href="https://oakridge-school-management-system.vercel.app"><b>Explore application ↗</b></a> &nbsp;·&nbsp; <a href="https://github.com/ak-as-h/School-Management-System-Prototype">Source ↗</a>
+<a href="https://industrial-intelligence-os.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/vyron.png"><img src="assets/motion/vyron.webp" width="100%" alt="VYRON CRM: animated enquiry, sales pipeline and quotation workflow"/></picture></a><br>
+Multi-user CRM with enquiries, sales pipeline, quotations, reporting and role-scoped access.<br>
+<a href="https://industrial-intelligence-os.vercel.app/">Live ↗</a> · <a href="https://github.com/ak-as-h/Industrial-Intelligence-OS">Source ↗</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://smart-grocery-os-rho.vercel.app"><img src="assets/technical-grocery.svg" width="100%" alt="Smart Grocery OS — technical overview"/></a><br/>
-<b>Smart Grocery OS</b><br/>
-Retail operations prototype for inventory, POS, employee permissions, approvals and analytics.<br/><br/>
-<sub>React · Node.js · Express · Supabase · PostgreSQL</sub><br/>
-<a href="https://smart-grocery-os-rho.vercel.app"><b>Explore application ↗</b></a> &nbsp;·&nbsp; <a href="https://github.com/ak-as-h/Smart-Grocery-System-Prototype">Source ↗</a>
+<a href="https://oakridge-school-management-system.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/oakridge.png"><img src="assets/motion/oakridge.webp" width="100%" alt="Oakridge School Management: animated staff, student and parent portal connections"/></picture></a><br>
+Role-specific academic portals, attendance and examination workflows.<br>
+<a href="https://oakridge-school-management-system.vercel.app/">Live ↗</a> · <a href="https://github.com/ak-as-h/School-Management-System-Prototype">Source ↗</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://solitudeai.vercel.app"><img src="assets/technical-solitude.svg" width="100%" alt="Solitude — technical overview"/></a><br/>
-<b>Solitude</b><br/>
-AI-assisted wellness application combining conversational support, mood tracking, breathing exercises and voice interaction.<br/><br/>
-<sub>React / Next.js · Supabase · Ollama</sub><br/>
-<a href="https://solitudeai.vercel.app"><b>Explore application ↗</b></a>
+<a href="https://smart-grocery-os-rho.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/grocery.png"><img src="assets/motion/grocery.webp" width="100%" alt="Smart Grocery OS: animated inventory analytics"/></picture></a><br>
+Retail operations, inventory, POS, approvals and analytics.<br>
+<a href="https://smart-grocery-os-rho.vercel.app/">Live ↗</a> · <a href="https://github.com/ak-as-h/Smart-Grocery-System-Prototype">Source ↗</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://fresh-keep-fe.vercel.app"><img src="assets/technical-freshkeep.svg" width="100%" alt="FreshKeep — technical overview"/></a><br/>
-<b>FreshKeep</b><br/>
-Inventory management with expiry countdowns, category filters, search and REST API integration.<br/><br/>
-<sub>React · Tailwind CSS · Axios · JSON Server</sub><br/>
-<a href="https://fresh-keep-fe.vercel.app"><b>Explore application ↗</b></a> &nbsp;·&nbsp; <a href="https://github.com/ak-as-h/Fresh-Keep-FE">Source ↗</a>
+<a href="https://solitudeai.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/solitude.png"><img src="assets/motion/solitude.webp" width="100%" alt="Solitude: animated AI wellness conversation interface"/></picture></a><br>
+AI-assisted mental wellness, mood tracking, breathing and voice interaction.<br>
+<a href="https://solitudeai.vercel.app/">Live ↗</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://resume-builder-fe-akash.vercel.app"><img src="assets/technical-resume.svg" width="100%" alt="Resume Builder — technical overview"/></a><br/>
-<b>Resume Builder</b><br/>
-Form-based résumé editing with real-time previews and PDF export.<br/><br/>
-<sub>React · Material UI · Axios · jsPDF</sub><br/>
-<a href="https://resume-builder-fe-akash.vercel.app"><b>Explore application ↗</b></a> &nbsp;·&nbsp; <a href="https://github.com/ak-as-h/ResumeBuilder-FE">Source ↗</a>
+<a href="https://fresh-keep-fe.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/freshkeep.png"><img src="assets/motion/freshkeep.webp" width="100%" alt="FreshKeep: animated food expiry and stock analytics"/></picture></a><br>
+Food inventory, expiry countdowns, search and REST API integration.<br>
+<a href="https://fresh-keep-fe.vercel.app/">Live ↗</a> · <a href="https://github.com/ak-as-h/Fresh-Keep-FE">Source ↗</a>
 </td>
 <td width="50%" valign="top">
-<b>Explore more work</b><br/><br/>
-My public repositories include web applications, frontend experiments, prototypes and learning projects.<br/><br/>
-<a href="https://github.com/ak-as-h?tab=repositories"><b>Browse repositories ↗</b></a><br/>
-<a href="https://portfolio-akashh.vercel.app/">View portfolio ↗</a>
+<a href="https://resume-builder-fe-akash.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/resume.png"><img src="assets/motion/resume.webp" width="100%" alt="Resume Builder: animated form and document preview"/></picture></a><br>
+Build and edit résumés with real-time previews and PDF export.<br>
+<a href="https://resume-builder-fe-akash.vercel.app/">Live ↗</a> · <a href="https://github.com/ak-as-h/ResumeBuilder-FE">Source ↗</a>
 </td>
 </tr>
 </table>
 
-<sub>Project visuals are technical illustrations. Some apps require sign-in; public source links are included where available.</sub>
+<sub>Original conceptual illustrations, not actual screenshots. Some applications require sign-in.</sub>
 
-## Technical skills
+## GitHub activity
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Languages** | Python · JavaScript · TypeScript · SQL · HTML5 · CSS3 |
-| **Frontend** | React.js · Next.js · Tailwind CSS · Material UI |
-| **Backend & APIs** | Node.js · Express · REST APIs |
-| **Data & services** | Supabase · PostgreSQL · MongoDB · Firebase |
-| **AI & ML** | Ollama · LLM integration · TensorFlow · OpenCV |
-| **Tools & deployment** | Git · GitHub · Vercel · Linux CLI |
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/contributions.png"><img src="assets/motion/contributions.webp" width="100%" alt="3D contribution skyline. 86 public-profile contributions from Sep 10 to Dec 30, 2026. Peak seven-day period: 13."/></picture>
 
-## Education
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/languages.png"><img src="assets/motion/languages.webp" width="100%" alt="Public repository code by language: TypeScript 41.9%, JavaScript 41.1%, HTML 9.1%, CSS 4.8%, PLpgSQL 2.8%, other 0.1%."/></picture>
 
-**B.Tech in Computer Science & Engineering** · 2022–2026  
-John Cox Memorial CSI Institute of Technology, Trivandrum
+<sub>Snapshot captured 30 Dec 2026 using publicly visible contribution counts and public repository language bytes. See [live GitHub activity](https://github.com/ak-as-h#contribution-activity).</sub>
+
+---
 
 <div align="center">
-  <br/>
-  <b>Building practical software. Exploring intelligent systems.</b><br/>
-  <a href="https://portfolio-akashh.vercel.app/">Portfolio ↗</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/akash-h-/">LinkedIn ↗</a>
+  <b>Building practical software. Exploring intelligent systems.</b><br>
+  <a href="https://portfolio-akashh.vercel.app/">Portfolio ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/akash-h-/">Let's connect ↗</a>
 </div>
