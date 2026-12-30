@@ -3,11 +3,14 @@ Usage: python compose.py <rendered-frame-dir> <public-language-json> <public-con
 """
 from PIL import Image,ImageDraw,ImageFont
 import pathlib,sys,math,json,re,datetime,collections,numpy as np
-OUT=pathlib.Path(__file__).parent; FRAMES=pathlib.Path(sys.argv[1])
+OUT=pathlib.Path(__file__).parent; FRAMES=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else OUT
 PAPER='#0B1120'; PALE='#162238'; NAVY='#111C31'; INK='#E2E8F0'; DIM='#A9B9D0'; BLUE='#3B82F6'; ORANGE='#22D3EE'; MINT='#7DD3FC'; WHITE='#E2E8F0'; BORDER='#2A3B56'; GRAY='#91A5BF'
 SUP='/System/Library/Fonts/Supplemental/'
 def font(n,b=False,mono=False,serif=False):
-    return ImageFont.truetype('/System/Library/Fonts/Menlo.ttc' if mono else SUP+('Georgia.ttf' if serif else 'Arial Bold.ttf' if b else 'Arial.ttf'),n)
+    mac='/System/Library/Fonts/Menlo.ttc' if mono else SUP+('Georgia.ttf' if serif else 'Arial Bold.ttf' if b else 'Arial.ttf')
+    if pathlib.Path(mac).exists(): return ImageFont.truetype(mac,n)
+    linux='/usr/share/fonts/truetype/dejavu/'+('DejaVuSansMono.ttf' if mono else 'DejaVuSerif.ttf' if serif else 'DejaVuSans-Bold.ttf' if b else 'DejaVuSans.ttf')
+    return ImageFont.truetype(linux,n)
 def txt(d,p,s,n=24,c=INK,b=False,mono=False,serif=False,anchor=None):d.text(p,s,font=font(n,b,mono,serif),fill=c,anchor=anchor)
 def rule(d,a,b,c=BORDER,w=1):d.line([a,b],fill=c,width=w)
 def canvas(w,h,c=PAPER):return Image.new('RGB',(w,h),c)
@@ -46,8 +49,7 @@ def hero(i):
     return im
 def timeline(i):
     w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
-    txt(d,(30,25),'01 / CAREER JOURNEY',19,ORANGE,b=True,mono=True)
-    txt(d,(30,54),'The path so far — and what comes next.',41,INK,serif=True)
+    txt(d,(30,42),'Career journey',41,INK,serif=True)
     rule(d,(30,116),(1070,116),BORDER)
     items=[(142,'2022–2026','B.Tech / CSE','John Cox Memorial','CSI Institute of Technology',BLUE),
           (414,'JUNE 2026','MEAN/MERN Stack','Developer Intern','Luminar Technolab',BLUE),
@@ -62,19 +64,17 @@ def timeline(i):
         txt(d,(x,234),title,23,INK,b=True,anchor='mm')
         txt(d,(x,267),s1,19,INK if x in (414,686) else DIM,b=x in (414,686),anchor='mm')
         txt(d,(x,300),s2,18,DIM,anchor='mm')
-    rule(d,(30,344),(1070,344),BORDER);txt(d,(30,358),'FOUNDATIONS  →  EXPERIENCE  →  INTELLIGENT SOFTWARE',17,DIM,mono=True)
+    rule(d,(30,364),(1070,364),BORDER)
     return im
 def stack(i):
     w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
-    txt(d,(30,25),'02 / TECHNOLOGIES',19,ORANGE,b=True,mono=True)
-    txt(d,(30,54),'My engineering toolkit.',42,INK,serif=True)
+    txt(d,(30,42),'Technologies I work with',42,INK,serif=True)
     rule(d,(30,116),(1070,116),BORDER)
     blocks=[('01','INTERFACE','React / Next.js','TypeScript','Tailwind CSS'),('02','LOGIC','Python / Node.js','Express','REST APIs'),('03','DATA','Supabase / PostgreSQL','MongoDB','Firebase'),('04','AI','Ollama / LLMs','TensorFlow','OpenCV')]
     for k,(num,title,a,b,c) in enumerate(blocks):
         x=30+k*266;active=(i//12)%4==k
         if k:rule(d,(x-12,136),(x-12,323),BORDER)
-        txt(d,(x,138),num,17,ORANGE if active else BLUE,mono=True)
-        txt(d,(x,169),title,26,INK,b=True)
+        txt(d,(x,158),title,26,INK,b=True)
         rule(d,(x,213),(x+225,213),ORANGE if active else BLUE,4 if active else 1)
         txt(d,(x,233),a,20,INK,b=True)
         txt(d,(x,264),b,20,DIM)
@@ -94,8 +94,7 @@ def project(i,p):
     tile=scene.crop((0,48,390,342)).resize((390,294),Image.Resampling.LANCZOS)
     im.paste(tile,(105,0))
     d=ImageDraw.Draw(im)
-    txt(d,(23,20),'STUDY / '+num,15,WHITE,mono=True)
-    txt(d,(577,244),'3D / MOTION',14,GRAY,mono=True,anchor='ra')
+    
     d.rectangle((0,286,w,h),fill=PAPER)
     d.rectangle((22,308,29,342),fill=ORANGE)
     txt(d,(42,302),title,37,INK,serif=True)
@@ -114,8 +113,7 @@ def contributions(i):
     values=[sum(counts.get((start+datetime.timedelta(days=j)).isoformat(),0) for j in range(k*7,k*7+7)) for k in range(16)]
     maxv=max(values) or 1
     w,h=1100,440;im=canvas(w,h);d=ImageDraw.Draw(im)
-    txt(d,(30,25),'04 / PUBLIC GITHUB ACTIVITY',19,ORANGE,b=True,mono=True)
-    txt(d,(30,54),'The rhythm of building.',42,INK,serif=True);rule(d,(30,116),(1070,116),BORDER)
+    txt(d,(30,42),'Contribution activity',42,INK,serif=True);rule(d,(30,105),(1070,105),BORDER)
     txt(d,(35,149),str(sum(values)),89,BLUE,serif=True)
     txt(d,(35,252),'contributions shown',24,INK,b=True);txt(d,(35,289),'last 16 weeks',22,DIM)
     txt(d,(35,330),f'Peak week / {maxv}',22,ORANGE,b=True)
@@ -137,8 +135,7 @@ def languages(i):
     total=sum(counts.values());items=counts.most_common(5);more=total-sum(c for _,c in items)
     if more:items.append(('Other',more))
     w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
-    txt(d,(30,25),'05 / LANGUAGE FOOTPRINT',19,ORANGE,b=True,mono=True)
-    txt(d,(30,54),'What my public code is made of.',42,INK,serif=True)
+    txt(d,(30,42),'Languages across my public projects',42,INK,serif=True)
     rule(d,(30,116),(1070,116),BORDER)
     cols=[BLUE,ORANGE,'#60A5FA','#818CF8','#A5B4FC','#94A3B8']
     x=35
@@ -148,7 +145,7 @@ def languages(i):
         x=35+k%3*350;y=220+k//3*70
         d.rectangle((x,y+3,x+16,y+19),fill=cols[k]);txt(d,(x+27,y),name,24,INK,b=True);txt(d,(x+27,y+32),f'{v/total*100:.1f}%',22,DIM,mono=True)
     rule(d,(35+int((i/48)*1030),139),(35+int((i/48)*1030),191),NAVY,2)
-    txt(d,(35,357),'Public non-fork repository code bytes · snapshot, not a skills rating.',18,DIM)
+    txt(d,(35,357),'Public non-fork project code bytes · not a skills rating.',18,DIM)
     return im
 def navigation(i,kind):
     labels={

@@ -1,0 +1,38 @@
+name: Refresh profile statistics
+on:
+  schedule:
+    - cron: '37 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer
+        run: python -m pip install pillow==11.3.0 numpy
+      - name: Generate public statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python assets/studio/refresh_stats.py
+      - name: Publish updated charts
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git add -A -- assets/studio
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh public profile statistics'
+          git pull --rebase origin main
+          git push origin HEAD:main
