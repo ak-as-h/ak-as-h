@@ -197,7 +197,7 @@ if __name__ == "__main__":
         save('hero',[hero(i) for i in range(72)],40)
     if "--navigation" in sys.argv or "--navigation-only" in sys.argv:
         for key in ("portfolio","linkedin","repositories"):
-            save("nav-"+key,[navigation(i,key) for i in range(40)],50)
+            save("nav-"+key+"-clean",[navigation(i,key) for i in range(40)],50)
     if "--hero-only" not in sys.argv and "--navigation-only" not in sys.argv:
         save('journey',[timeline(i) for i in range(48)],45)
         save('stack',[stack(i) for i in range(48)],55)

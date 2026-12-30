@@ -13,9 +13,9 @@ I'm a **Full Stack Developer using Python at Reach Us Business Hub**, based in T
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/journey.png"><img src="assets/studio/journey.webp" width="100%" alt="Career path: B.Tech in Computer Science and Engineering, 2022–2026, John Cox Memorial CSI Institute of Technology; June 2026, MEAN/MERN Stack Developer Intern at Luminar Technolab; current Full Stack Developer at Reach Us Business Hub; next focus AI engineering, LLMs, automation and agents."/></picture>
 
 <div align="center">
-  <a href="https://portfolio-akashh.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-portfolio.png"><img src="assets/studio/nav-portfolio.webp" width="31%" alt="Portfolio — explore my work"/></picture></a>
-  <a href="https://www.linkedin.com/in/akash-h-/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-linkedin.png"><img src="assets/studio/nav-linkedin.webp" width="31%" alt="LinkedIn — connect with me"/></picture></a>
-  <a href="https://github.com/ak-as-h?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-repositories.png"><img src="assets/studio/nav-repositories.webp" width="31%" alt="Repositories — browse my code"/></picture></a>
+  <a href="https://portfolio-akashh.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-portfolio-clean.png"><img src="assets/studio/nav-portfolio-clean.webp" width="31%" alt="Portfolio — explore my work"/></picture></a>
+  <a href="https://www.linkedin.com/in/akash-h-/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-linkedin-clean.png"><img src="assets/studio/nav-linkedin-clean.webp" width="31%" alt="LinkedIn — connect with me"/></picture></a>
+  <a href="https://github.com/ak-as-h?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-repositories-clean.png"><img src="assets/studio/nav-repositories-clean.webp" width="31%" alt="Repositories — browse my code"/></picture></a>
 </div>
 
 ## Technical toolkit
