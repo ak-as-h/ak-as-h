@@ -35,8 +35,9 @@ def hero(i):
     shot=frame('hero',i)
     # SceneKit background sampled to avoid visible seams
     scene_bg=shot.getpixel((0,0));d.rectangle((506,0,w,h),fill=scene_bg)
-    art=shot.crop((55,150,645,600)).resize((570,435),Image.Resampling.LANCZOS)
-    im.paste(art,(518,77))
+    scale=shot.width/700
+    art=shot.crop(tuple(round(n*scale) for n in (42,125,658,610))).resize((570,449),Image.Resampling.LANCZOS)
+    im.paste(art,(518,63))
     d=ImageDraw.Draw(im)
     rule(d,(505,0),(505,h),BORDER,2)
     txt(d,(35,33),'A H  /  ENGINEERING STUDIO',19,ORANGE,b=True,mono=True)
@@ -200,7 +201,7 @@ def navigation(i,kind):
     return im
 if __name__ == "__main__":
     if "--navigation-only" not in sys.argv:
-        save('hero-graphite',[hero(i) for i in range(72)],40)
+        save('hero-connected',[hero(i) for i in range(72)],65)
     if "--navigation" in sys.argv or "--navigation-only" in sys.argv:
         for key in ("portfolio","linkedin","repositories"):
             save("nav-"+key+"-graphite",[navigation(i,key) for i in range(40)],50)

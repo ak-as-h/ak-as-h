@@ -124,13 +124,13 @@ func monitor(_ parent:SCNNode,_ x:CGFloat,_ y:CGFloat,_ z:CGFloat,_ w:CGFloat,_ 
 func hero(){
     let (_,root,renderer)=setup(false)
     let camera=renderer.pointOfView!
-    camera.position=SCNVector3(4.65,3.65,10.8)
-    camera.camera!.orthographicScale=4.65
+    camera.position=SCNVector3(3.8,3.15,11.2)
+    camera.camera!.orthographicScale=4.45
     camera.look(at:SCNVector3(0,0.9,0))
     stage(root,4.8)
     // Two real 3D monitors, keyboard and a connected database.
-    let coding=monitor(root,-1.12,1.27,-0.47,2.34,1.53,0.05,screenTexture(true,0))
-    let web=monitor(root,1.05,1.04,-0.38,1.64,1.07,-0.13,screenTexture(false,0))
+    let coding=monitor(root,-1.12,1.09,-0.51,2.56,1.72,0.035,screenTexture(true,0))
+    let web=monitor(root,1.20,0.83,-0.40,1.68,1.18,-0.12,screenTexture(false,0))
     let kb=SCNNode();kb.position=SCNVector3(-0.90,-0.15,0.85);root.addChildNode(kb)
     _=box(kb,0,0,0,1.95,0.09,0.70,graphite,0.05,0.58)
     for row in 0..<4 {
@@ -146,9 +146,46 @@ func hero(){
         let n=SCNNode(geometry:g);n.position=SCNVector3(1.58,-0.20+CGFloat(j)*0.22,0.81);root.addChildNode(n)
         _=ring(root,1.58,-0.095+CGFloat(j)*0.22,0.81,0.31,0.023,copper,0,0,0)
     }
-    let pathA=SCNVector3(0.38,0.09,0.82),pathB=SCNVector3(1.18,0.14,0.82)
-    _=bar(root,pathA,pathB,0.021,ice)
-    let apiPulse=sphere(root,0.38,0.09,0.82,0.065,copper,0.1,true)
+    // Connected data route: Python editor → API connector → persistence → AI → dashboard.
+    // A continuous moving signal makes this explanatory rather than decorative.
+    let route:[SCNVector3]=[
+        SCNVector3(0.16,0.65,-0.33), // edge of code editor
+        SCNVector3(0.31,0.65,-0.20),
+        SCNVector3(0.31,0.10,0.14), // API connector
+        SCNVector3(0.31,0.10,0.84),
+        SCNVector3(1.22,0.10,0.84), // database
+        SCNVector3(1.58,0.43,0.81),
+        SCNVector3(2.12,0.43,0.75),
+        SCNVector3(2.13,1.75,0.02),
+        SCNVector3(1.74,2.18,-0.37), // neural network
+        SCNVector3(1.10,2.02,-0.37),
+        SCNVector3(1.10,1.48,-0.24) // dashboard
+    ]
+    for j in 0..<(route.count-1) {
+        _=bar(root,route[j],route[j+1],0.015,j<5 ? cobalt : mint)
+    }
+    _=box(root,0.31,0.10,0.14,0.21,0.09,0.21,graphite,0.025,0.4)
+    _=box(root,0.31,0.16,0.14,0.12,0.02,0.12,copper,0.01,0.2,true)
+    let apiPulse=sphere(root,0,0,0,0.062,copper,0.1,true)
+    let secondPulse=sphere(root,0,0,0,0.04,ice,0.1,true)
+    // Traverse using arclength to maintain a steady visible pace.
+    var lengths:[CGFloat]=[];var total:CGFloat=0
+    for j in 0..<(route.count-1) {
+        let a=route[j],b=route[j+1]
+        let l=sqrt(pow(b.x-a.x,2)+pow(b.y-a.y,2)+pow(b.z-a.z,2))
+        lengths.append(l);total += l
+    }
+    func pointOnRoute(_ t:CGFloat)->SCNVector3 {
+        var distance=t*total
+        for j in 0..<lengths.count {
+            if distance<=lengths[j] || j==lengths.count-1 {
+                let u=min(1,distance/lengths[j]),a=route[j],b=route[j+1]
+                return SCNVector3(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u,a.z+(b.z-a.z)*u)
+            }
+            distance -= lengths[j]
+        }
+        return route.last!
+    }
     // Neural network floats beside both screens above the workstation.
     let network=SCNNode();network.position=SCNVector3(1.10,2.02,-0.37);root.addChildNode(network)
     let cols:[[SCNVector3]]=[
@@ -164,10 +201,11 @@ func hero(){
         coding.diffuse.contents=screenTexture(true,i)
         web.diffuse.contents=screenTexture(false,i)
         let q=CGFloat(i)/72
-        apiPulse.position=SCNVector3(pathA.x+(pathB.x-pathA.x)*q,pathA.y+(pathB.y-pathA.y)*q,pathA.z)
+        apiPulse.position=pointOnRoute(q)
+        secondPulse.position=pointOnRoute((q+0.91).truncatingRemainder(dividingBy:1))
         network.position.y=2.02+0.065*sin(t)
         for (j,n) in nodes.enumerated(){let scale=1+0.18*sin(t+CGFloat(j)*0.9);n.scale=SCNVector3(scale,scale,scale)}
-        save(renderer,"hero",i,700)
+        save(renderer,"hero",i,1000)
     }
     print("Developer workstation rendered")
 }

@@ -1,8 +1,8 @@
 <!-- Engineering Studio: original 3D scenes rendered with SceneKit; motion artwork stored in assets/studio. -->
 <div align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-graphite.png">
-    <img src="assets/studio/hero-graphite.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Original animated 3D developer workstation with a Python code editor, web application dashboard, API-connected database, and neural network."/>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-connected.png">
+    <img src="assets/studio/hero-connected.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Animated 3D developer workstation with a larger Python editor and a continuous data-flow animation connecting the API, database, AI network, and dashboard."/>
   </picture>
 </div>
 
