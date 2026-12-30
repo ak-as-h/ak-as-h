@@ -103,19 +103,21 @@ def hero(t):
 def journey(t):
     w,h=1100,390;im=bg(w,h,PURPLE);d=ImageDraw.Draw(im);header(d,w,'From foundations to intelligent systems','01 / CAREER PATH',PURPLE)
     nodes=[
-        (175,'2022–2026','B.Tech / CSE','','John Cox Memorial CSI Institute'),
-        (549,'JUNE 2026','MEAN/MERN Stack','Developer Intern','Luminar Technolab'),
-        (920,'CURRENT','Full Stack','Developer','Reach Us Business Hub')
+        (143,'2022–2026','B.Tech / CSE','','John Cox Memorial','CSI Institute of Technology',PURPLE),
+        (414,'JUNE 2026','MEAN/MERN Stack','Developer Intern','Luminar Technolab','',PURPLE),
+        (686,'CURRENT','Full Stack','Developer','Reach Us Business Hub','',PURPLE),
+        (956,'NEXT FOCUS','AI Engineering','','LLMs · Automation','Intelligent agents',GREEN)
     ]
-    a,b=(175,193),(920,193);line(d,[a,b],'#4e4e67',5);pulse(d,a,b,t,PURPLE,6)
-    for x,date,title,second,desc in nodes:
-        d.ellipse((x-18,175,x+18,211),fill='#292e47',outline=PURPLE,width=3);d.ellipse((x-5,188,x+5,198),fill=PURPLE)
-        txt(d,(x,144),date,19,PURPLE,True,mono=True,anchor='mm')
-        txt(d,(x,245 if second else 257),title,25,WHITE,True,anchor='mm')
-        if second:txt(d,(x,275),second,24,WHITE,True,anchor='mm')
-        txt(d,(x,312),desc,18,MUTED,anchor='mm')
-    line(d,[(32,341),(1068,341)],'#424150',1)
-    label(d,(32,355),'NEXT FOCUS / AI ENGINEERING · LLMS · AUTOMATION',GREEN)
+    a,b=(143,193),(956,193);line(d,[a,(686,193)],'#4e4e67',5)
+    for x in range(702,946,18):line(d,[(x,193),(x+10,193)],'#608f86',3)
+    pulse(d,a,b,t,GREEN,6)
+    for x,date,title,second,desc,sub,col in nodes:
+        d.ellipse((x-18,175,x+18,211),fill='#292e47',outline=col,width=3);d.ellipse((x-5,188,x+5,198),fill=col)
+        txt(d,(x,144),date,18,col,True,mono=True,anchor='mm')
+        txt(d,(x,246 if second else 258),title,23,WHITE,True,anchor='mm')
+        if second:txt(d,(x,274),second,23,WHITE,True,anchor='mm')
+        txt(d,(x,313),desc,18,MUTED,anchor='mm')
+        if sub:txt(d,(x,338),sub,17,MUTED,anchor='mm')
     return im
 def stack(t):
     w,h=1100,480;im=bg(w,h,GREEN);d=ImageDraw.Draw(im);header(d,w,'The stack I work with','02 / TOOLKIT',GREEN)
