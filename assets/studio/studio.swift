@@ -4,16 +4,16 @@ import Metal
 import simd
 let out=CommandLine.arguments[1]
 let mode=CommandLine.arguments.count>2 ? CommandLine.arguments[2] : "all"
-let navy=NSColor(srgbRed:0.043,green:0.067,blue:0.125,alpha:1)
-let cobalt=NSColor(srgbRed:0.231,green:0.51,blue:0.965,alpha:1)
-let ice=NSColor(srgbRed:0.62,green:0.83,blue:1,alpha:1)
-let copper=NSColor(srgbRed:0.133,green:0.827,blue:0.933,alpha:1)
+let navy=NSColor(srgbRed:0.067,green:0.094,blue:0.153,alpha:1)
+let cobalt=NSColor(srgbRed:0.204,green:0.827,blue:0.60,alpha:1)
+let ice=NSColor(srgbRed:0.74,green:0.91,blue:0.88,alpha:1)
+let copper=NSColor(srgbRed:0.961,green:0.780,blue:0.482,alpha:1)
 let pearl=NSColor(srgbRed:0.886,green:0.910,blue:0.941,alpha:1)
 let graphite=NSColor(srgbRed:0.18,green:0.23,blue:0.3,alpha:1)
-let mint=NSColor(srgbRed:0.49,green:0.65,blue:0.97,alpha:1)
+let mint=NSColor(srgbRed:0.655,green:0.545,blue:0.98,alpha:1)
 func mat(_ color:NSColor,_ metal:Double=0.25,_ rough:Double=0.35,_ emit:Bool=false)->SCNMaterial {
     let m=SCNMaterial();m.lightingModel = .physicallyBased;m.diffuse.contents=color;m.metalness.contents=metal;m.roughness.contents=rough
-    if emit {m.emission.contents=color;m.emission.intensity=0.6}
+    if emit {m.emission.contents=color;m.emission.intensity=0.3}
     return m
 }
 func box(_ parent:SCNNode,_ x:CGFloat,_ y:CGFloat,_ z:CGFloat,_ w:CGFloat,_ h:CGFloat,_ depth:CGFloat,_ color:NSColor,_ radius:CGFloat=0.06,_ metal:Double=0.25,_ emission:Bool=false)->SCNNode{
@@ -47,7 +47,7 @@ func setup(_ card:Bool)->(SCNScene,SCNNode,SCNRenderer){
     cam.position=SCNVector3(6.8,4.9,8.8);cam.look(at:SCNVector3(0,0.8,0));s.rootNode.addChildNode(cam)
     lamp(s,SCNVector3(-4,7,5),pearl,1350)
     lamp(s,SCNVector3(5,3,-5),ice,1800)
-    lamp(s,SCNVector3(-2,0,5),copper,480)
+    lamp(s,SCNVector3(-2,0,5),copper,310)
     lamp(s,SCNVector3Zero,NSColor(white:0.95,alpha:1),260,true)
     let renderer=SCNRenderer(device: MTLCreateSystemDefaultDevice(),options:nil);renderer.scene=s;renderer.pointOfView=cam
     return(s,root,renderer)

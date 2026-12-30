@@ -1,8 +1,8 @@
 <!-- Engineering Studio: original 3D scenes rendered with SceneKit; motion artwork stored in assets/studio. -->
 <div align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero.png">
-    <img src="assets/studio/hero.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Original animated 3D developer workstation with a Python code editor, web application dashboard, API-connected database, and neural network."/>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-graphite.png">
+    <img src="assets/studio/hero-graphite.webp" width="100%" alt="Akash H, Full Stack Developer at Reach Us Business Hub. Original animated 3D developer workstation with a Python code editor, web application dashboard, API-connected database, and neural network."/>
   </picture>
 </div>
 
@@ -10,17 +10,17 @@
 
 I'm a **Full Stack Developer using Python at Reach Us Business Hub**, based in Thiruvananthapuram, Kerala. I build database-backed web applications, integrate APIs and create practical business workflows. Before Reach Us, I worked as a **MEAN/MERN Stack Developer Intern at Luminar Technolab**, starting in June 2026. I'm particularly interested in AI engineering, LLM integration and intelligent automation.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/journey-clean.png"><img src="assets/studio/journey-clean.webp" width="100%" alt="Career path: B.Tech in Computer Science and Engineering, 2022–2026, John Cox Memorial CSI Institute of Technology; June 2026, MEAN/MERN Stack Developer Intern at Luminar Technolab; current Full Stack Developer at Reach Us Business Hub; next focus AI engineering, LLMs, automation and agents."/></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/journey-graphite.png"><img src="assets/studio/journey-graphite.webp" width="100%" alt="Career path: B.Tech in Computer Science and Engineering, 2022–2026, John Cox Memorial CSI Institute of Technology; June 2026, MEAN/MERN Stack Developer Intern at Luminar Technolab; current Full Stack Developer at Reach Us Business Hub; next focus AI engineering, LLMs, automation and agents."/></picture>
 
 <div align="center">
-  <a href="https://portfolio-akashh.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-portfolio-clean.png"><img src="assets/studio/nav-portfolio-clean.webp" width="31%" alt="Portfolio — explore my work"/></picture></a>
-  <a href="https://www.linkedin.com/in/akash-h-/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-linkedin-clean.png"><img src="assets/studio/nav-linkedin-clean.webp" width="31%" alt="LinkedIn — connect with me"/></picture></a>
-  <a href="https://github.com/ak-as-h?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-repositories-clean.png"><img src="assets/studio/nav-repositories-clean.webp" width="31%" alt="Repositories — browse my code"/></picture></a>
+  <a href="https://portfolio-akashh.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-portfolio-graphite.png"><img src="assets/studio/nav-portfolio-graphite.webp" width="31%" alt="Portfolio — explore my work"/></picture></a>
+  <a href="https://www.linkedin.com/in/akash-h-/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-linkedin-graphite.png"><img src="assets/studio/nav-linkedin-graphite.webp" width="31%" alt="LinkedIn — connect with me"/></picture></a>
+  <a href="https://github.com/ak-as-h?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/nav-repositories-graphite.png"><img src="assets/studio/nav-repositories-graphite.webp" width="31%" alt="Repositories — browse my code"/></picture></a>
 </div>
 
 ## Technical toolkit
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stack-clean.png"><img src="assets/studio/stack-clean.webp" width="100%" alt="Frontend: React, Next.js, TypeScript, Tailwind; backend: Python, Node.js, Express, REST APIs; data: Supabase, PostgreSQL, MongoDB, Firebase; AI: Ollama, LLM integration, TensorFlow, OpenCV; deployment: Git, GitHub, Vercel, Linux."/></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stack-graphite.png"><img src="assets/studio/stack-graphite.webp" width="100%" alt="Frontend: React, Next.js, TypeScript, Tailwind; backend: Python, Node.js, Express, REST APIs; data: Supabase, PostgreSQL, MongoDB, Firebase; AI: Ollama, LLM integration, TensorFlow, OpenCV; deployment: Git, GitHub, Vercel, Linux."/></picture>
 
 <sub>Also working with JavaScript, SQL, HTML, CSS and Material UI.</sub>
 
@@ -29,7 +29,7 @@ I'm a **Full Stack Developer using Python at Reach Us Business Hub**, based in T
 <table>
 <tr>
 <td width="48%" valign="top">
-<a href="https://industrial-intelligence-os.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/vyron-clean.png"><img src="assets/studio/vyron-clean.webp" width="100%" alt="VYRON CRM — conceptual animated sales workflow"/></picture></a>
+<a href="https://industrial-intelligence-os.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/vyron-graphite.png"><img src="assets/studio/vyron-graphite.webp" width="100%" alt="VYRON CRM — conceptual animated sales workflow"/></picture></a>
 </td>
 <td width="52%" valign="top">
 <h3>VYRON CRM</h3>
@@ -56,7 +56,7 @@ Role-specific school portals, attendance and examination workflows.<br>
 <a href="https://oakridge-school-management-system.vercel.app/">Live ↗</a> · <a href="https://github.com/ak-as-h/School-Management-System-Prototype">Source ↗</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://smart-grocery-os-rho.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/grocery-clean.png"><img src="assets/studio/grocery-clean.webp" width="100%" alt="Smart Grocery OS — conceptual animated inventory model"/></picture></a><br>
+<a href="https://smart-grocery-os-rho.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/grocery-graphite.png"><img src="assets/studio/grocery-graphite.webp" width="100%" alt="Smart Grocery OS — conceptual animated inventory model"/></picture></a><br>
 <b>Smart Grocery OS</b><br>
 Retail operations, inventory, POS, approvals and analytics.<br>
 <sub>React · Node.js · Express · Supabase · PostgreSQL</sub><br>
@@ -86,9 +86,9 @@ Résumé editing, live document previews and PDF export.<br>
 ## GitHub activity
 
 <!-- STATS:START -->
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-contributions-2026-12-30-ed9bd650d07e.png"><img src="assets/studio/stats-contributions-2026-12-30-ed9bd650d07e.webp" width="100%" alt="96 publicly displayed contributions, 2026-09-10 to 2026-12-30; peak seven-day period: 23."/></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-contributions-2026-12-30-3c89b931c20e.png"><img src="assets/studio/stats-contributions-2026-12-30-3c89b931c20e.webp" width="100%" alt="98 publicly displayed contributions, 2026-09-10 to 2026-12-30; peak seven-day period: 25."/></picture>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-languages-2026-12-30-ed9bd650d07e.png"><img src="assets/studio/stats-languages-2026-12-30-ed9bd650d07e.webp" width="100%" alt="Public project code by language: TypeScript 41.9%, JavaScript 41.1%, HTML 9.1%, CSS 4.8%, PLpgSQL 2.8%, Other 0.1%."/></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-languages-2026-12-30-3c89b931c20e.png"><img src="assets/studio/stats-languages-2026-12-30-3c89b931c20e.webp" width="100%" alt="Public project code by language: TypeScript 41.9%, JavaScript 41.1%, HTML 9.1%, CSS 4.8%, PLpgSQL 2.8%, Other 0.1%."/></picture>
 
 <sub>Automatically refreshed daily from publicly visible GitHub contributions and public non-fork project repository language bytes (excluding this profile repository). Last data date: 30 Dec 2026.</sub>
 <!-- STATS:END -->

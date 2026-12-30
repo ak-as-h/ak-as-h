@@ -4,7 +4,7 @@ Usage: python compose.py <rendered-frame-dir> <public-language-json> <public-con
 from PIL import Image,ImageDraw,ImageFont
 import pathlib,sys,math,json,re,datetime,collections,numpy as np
 OUT=pathlib.Path(__file__).parent; FRAMES=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else OUT
-PAPER='#0B1120'; PALE='#162238'; NAVY='#111C31'; INK='#E2E8F0'; DIM='#A9B9D0'; BLUE='#3B82F6'; ORANGE='#22D3EE'; MINT='#7DD3FC'; WHITE='#E2E8F0'; BORDER='#2A3B56'; GRAY='#91A5BF'
+PAPER='#111827'; PALE='#24273A'; NAVY='#1D2635'; INK='#F3F4F6'; DIM='#BBC6D4'; BLUE='#34D399'; ORANGE='#F5C77B'; MINT='#A78BFA'; WHITE='#F3F4F6'; BORDER='#39465A'; GRAY='#9CAEBE'
 SUP='/System/Library/Fonts/Supplemental/'
 def font(n,b=False,mono=False,serif=False):
     mac='/System/Library/Fonts/Menlo.ttc' if mono else SUP+('Georgia.ttf' if serif else 'Arial Bold.ttf' if b else 'Arial.ttf')
@@ -13,7 +13,14 @@ def font(n,b=False,mono=False,serif=False):
     return ImageFont.truetype(linux,n)
 def txt(d,p,s,n=24,c=INK,b=False,mono=False,serif=False,anchor=None):d.text(p,s,font=font(n,b,mono,serif),fill=c,anchor=anchor)
 def rule(d,a,b,c=BORDER,w=1):d.line([a,b],fill=c,width=w)
-def canvas(w,h,c=PAPER):return Image.new('RGB',(w,h),c)
+def canvas(w,h,c=PAPER):
+    if c!=PAPER:return Image.new('RGB',(w,h),c)
+    # Subtle blue-black to forest/indigo lighting, not a flat monochrome fill.
+    x,y=np.meshgrid(np.linspace(0,1,w),np.linspace(0,1,h))
+    base=np.tile(np.array([17,24,39],dtype=float),(h,w,1))
+    base+=np.exp(-((x-0.95)**2*5+(y-0.14)**2*5))[:,:,None]*np.array([9,14,14])
+    base+=np.exp(-((x-0.05)**2*5+(y-0.95)**2*6))[:,:,None]*np.array([8,2,13])
+    return Image.fromarray(np.uint8(np.clip(base,0,255))).convert('RGB')
 def frame(name,i):return Image.open(FRAMES/f'{name}-{i:03}.png').convert('RGB')
 def dots(d,x,y,i,c=ORANGE):
     for k in range(6):
@@ -31,7 +38,7 @@ def hero(i):
     art=shot.crop((55,150,645,600)).resize((570,435),Image.Resampling.LANCZOS)
     im.paste(art,(518,77))
     d=ImageDraw.Draw(im)
-    rule(d,(505,0),(505,h),'#2A3B56',2)
+    rule(d,(505,0),(505,h),BORDER,2)
     txt(d,(35,33),'A H  /  ENGINEERING STUDIO',19,ORANGE,b=True,mono=True)
     rule(d,(35,70),(465,70),BORDER)
     txt(d,(35,134),'Akash H',83,INK,serif=True)
@@ -43,7 +50,7 @@ def hero(i):
     rule(d,(35,515),(465,515),BORDER)
     txt(d,(35,535),'REACH US BUSINESS HUB',18,INK,mono=True)
     txt(d,(1070,33),'PYTHON · WEB · DATA · AI',15,GRAY,mono=True,anchor='ra')
-    rule(d,(535,516),(1070,516),'#364660')
+    rule(d,(535,516),(1070,516),BORDER)
     txt(d,(535,537),'THIRUVANANTHAPURAM · INDIA',16,WHITE,mono=True)
     dots(d,980,544,i//12,ORANGE)
     return im
@@ -51,12 +58,13 @@ def timeline(i):
     w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
     txt(d,(30,42),'Career journey',41,INK,serif=True)
     rule(d,(30,116),(1070,116),BORDER)
-    items=[(142,'2022–2026','B.Tech / CSE','John Cox Memorial','CSI Institute of Technology',BLUE),
-          (414,'JUNE 2026','MEAN/MERN Stack','Developer Intern','Luminar Technolab',BLUE),
+    items=[(142,'2022–2026','B.Tech / CSE','John Cox Memorial','CSI Institute of Technology',MINT),
+          (414,'JUNE 2026','MEAN/MERN Stack','Developer Intern','Luminar Technolab',ORANGE),
           (686,'CURRENT','Full Stack','Developer','Reach Us Business Hub',BLUE),
-          (957,'NEXT FOCUS','AI Engineering','LLMs · Automation','Intelligent agents',ORANGE)]
-    rule(d,(142,181),(686,181),BLUE,4)
-    for x in range(690,955,18):rule(d,(x,181),(x+11,181),ORANGE,3)
+          (957,'NEXT FOCUS','AI Engineering','LLMs · Automation','Intelligent agents',MINT)]
+    rule(d,(142,181),(414,181),MINT,4)
+    rule(d,(414,181),(686,181),BLUE,4)
+    for x in range(690,955,18):rule(d,(x,181),(x+11,181),MINT,3)
     px=142+(957-142)*(i/48);d.ellipse((px-9,172,px+9,190),fill=ORANGE)
     for x,date,title,s1,s2,col in items:
         d.ellipse((x-13,168,x+13,194),fill=PAPER,outline=col,width=4);d.ellipse((x-4,177,x+4,185),fill=col)
@@ -75,7 +83,7 @@ def stack(i):
         x=30+k*266;active=(i//12)%4==k
         if k:rule(d,(x-12,136),(x-12,323),BORDER)
         txt(d,(x,158),title,26,INK,b=True)
-        rule(d,(x,213),(x+225,213),ORANGE if active else BLUE,4 if active else 1)
+        rule(d,(x,213),(x+225,213),[MINT,BLUE,ORANGE,MINT][k],4 if active else 2)
         txt(d,(x,233),a,20,INK,b=True)
         txt(d,(x,264),b,20,DIM)
         txt(d,(x,294),c,20,DIM)
@@ -96,7 +104,7 @@ def project(i,p):
     d=ImageDraw.Draw(im)
     
     d.rectangle((0,286,w,h),fill=PAPER)
-    d.rectangle((22,308,29,342),fill=ORANGE)
+    d.rectangle((22,308,29,342),fill=BLUE if name=='vyron' else MINT)
     txt(d,(42,302),title,37,INK,serif=True)
     txt(d,(42,350),desc,24,DIM)
     txt(d,(42,392),tech,19,BLUE,b=True)
@@ -122,8 +130,8 @@ def contributions(i):
     for k,n in enumerate(values):
         x=x0+k*42;y=base-max(2,n/maxv*186);col=ORANGE if i//3%16==k else BLUE
         d.rounded_rectangle((x,y,x+23,base),radius=2,fill=col)
-        d.polygon([(x,y),(x+8,y-5),(x+31,y-5),(x+23,y)],fill='#B3F5FF' if col==ORANGE else '#8CB8FF')
-        d.polygon([(x+23,y),(x+31,y-5),(x+31,base-5),(x+23,base)],fill='#08798B' if col==ORANGE else '#1D4B91')
+        d.polygon([(x,y),(x+8,y-5),(x+31,y-5),(x+23,y)],fill='#FFE4B5' if col==ORANGE else '#A7F3D0')
+        d.polygon([(x+23,y),(x+31,y-5),(x+31,base-5),(x+23,base)],fill='#9D723C' if col==ORANGE else '#167153')
         if n:txt(d,(x+15,y-13),str(n),16,DIM,b=True,anchor='mb')
     txt(d,(x0,374),start.strftime('%b %d'),18,DIM);txt(d,(1065,374),end.strftime('%b %d, %Y'),18,DIM,anchor='ra')
     txt(d,(35,409),'PUBLIC PROFILE SNAPSHOT · WEEKLY COUNTS',15,DIM,mono=True)
@@ -137,7 +145,7 @@ def languages(i):
     w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
     txt(d,(30,42),'Languages across my public projects',42,INK,serif=True)
     rule(d,(30,116),(1070,116),BORDER)
-    cols=[BLUE,ORANGE,'#60A5FA','#818CF8','#A5B4FC','#94A3B8']
+    cols=[BLUE,ORANGE,MINT,'#60A5FA','#F0ABFC','#94A3B8']
     x=35
     for k,(name,v) in enumerate(items):
         width=round(v/total*1030);d.rectangle((x,145,x+width,185),fill=cols[k]);x+=width
@@ -154,50 +162,51 @@ def navigation(i,kind):
       'repositories':('Repositories','Browse my code')
     }
     title,subtitle=labels[kind]
+    accent={'portfolio':ORANGE,'linkedin':'#60A5FA','repositories':BLUE}[kind]
     w,h=360,112
     im=canvas(w,h,PAPER);d=ImageDraw.Draw(im)
     d.rounded_rectangle((1,1,w-2,h-2),radius=15,fill=NAVY,outline=BORDER,width=2)
     # Blue glass tile, white icon and a restrained traveling light along the edge.
     x0,y0=16,16
-    d.rounded_rectangle((x0+4,y0+5,x0+79,y0+80),radius=13,fill='#050B17',outline='#132944',width=1)
+    d.rounded_rectangle((x0+4,y0+5,x0+79,y0+80),radius=13,fill='#0C121C',outline=BORDER,width=1)
     for q in range(75):
         fraction=q/74
-        col=tuple(round(a+(b-a)*fraction) for a,b in zip((32,65,120),(14,25,49)))
+        col=tuple(round(a+(b-a)*fraction) for a,b in zip((46,58,72),(24,32,44)))
         d.line((x0+3,y0+3+q,x0+75,y0+3+q),fill=col,width=1)
-    d.rounded_rectangle((x0,y0,x0+78,y0+78),radius=13,outline=BLUE,width=2)
+    d.rounded_rectangle((x0,y0,x0+78,y0+78),radius=13,outline=accent,width=2)
     if kind=='portfolio':
         d.rounded_rectangle((x0+14,y0+18,x0+64,y0+56),radius=5,outline=WHITE,width=3)
-        rule(d,(x0+14,y0+28),(x0+64,y0+28),ORANGE,2)
-        for k in range(3):d.ellipse((x0+20+k*6,y0+22,x0+23+k*6,y0+25),fill=ORANGE)
+        rule(d,(x0+14,y0+28),(x0+64,y0+28),accent,2)
+        for k in range(3):d.ellipse((x0+20+k*6,y0+22,x0+23+k*6,y0+25),fill=accent)
         rule(d,(x0+24,y0+36),(x0+42,y0+36),WHITE,3)
         rule(d,(x0+24,y0+44),(x0+52,y0+44),GRAY,3)
         rule(d,(x0+24,y0+50),(x0+37,y0+50),GRAY,2)
     elif kind=='linkedin':
-        d.rounded_rectangle((x0+17,y0+17,x0+61,y0+61),radius=6,fill=BLUE)
+        d.rounded_rectangle((x0+17,y0+17,x0+61,y0+61),radius=6,fill='#2563A8')
         txt(d,(x0+39,y0+39),'in',36,WHITE,b=True,anchor='mm')
     else:
         for (xx,yy) in [(24,20),(24,59),(56,23)]:d.ellipse((x0+xx-6,y0+yy-6,x0+xx+6,y0+yy+6),outline=WHITE,width=3)
         rule(d,(x0+24,y0+26),(x0+24,y0+53),WHITE,3)
-        rule(d,(x0+56,y0+29),(x0+56,y0+40),ORANGE,3)
-        rule(d,(x0+56,y0+40),(x0+24,y0+49),ORANGE,3)
+        rule(d,(x0+56,y0+29),(x0+56,y0+40),accent,3)
+        rule(d,(x0+56,y0+40),(x0+24,y0+49),accent,3)
     txt(d,(112,24),title,29,WHITE,b=True)
     txt(d,(112,65),subtitle,19,DIM)
     # Arrow drawn directly instead of relying on a font glyph.
     shift=2*math.sin(i*2*math.pi/40)
     xo=318+shift;yo=34-shift
-    rule(d,(xo-9,yo+9),(xo+8,yo-8),ORANGE,3)
-    rule(d,(xo+8,yo-8),(xo+8,yo+1),ORANGE,3)
-    rule(d,(xo-1,yo-8),(xo+8,yo-8),ORANGE,3)
+    rule(d,(xo-9,yo+9),(xo+8,yo-8),accent,3)
+    rule(d,(xo+8,yo-8),(xo+8,yo+1),accent,3)
+    rule(d,(xo-1,yo-8),(xo+8,yo-8),accent,3)
     return im
 if __name__ == "__main__":
     if "--navigation-only" not in sys.argv:
-        save('hero',[hero(i) for i in range(72)],40)
+        save('hero-graphite',[hero(i) for i in range(72)],40)
     if "--navigation" in sys.argv or "--navigation-only" in sys.argv:
         for key in ("portfolio","linkedin","repositories"):
-            save("nav-"+key+"-clean",[navigation(i,key) for i in range(40)],50)
+            save("nav-"+key+"-graphite",[navigation(i,key) for i in range(40)],50)
     if "--hero-only" not in sys.argv and "--navigation-only" not in sys.argv:
-        save('journey',[timeline(i) for i in range(48)],45)
-        save('stack',[stack(i) for i in range(48)],55)
-        for p in pjs:save(p[0],[project(i,p) for i in range(40)],50)
+        save('journey-graphite',[timeline(i) for i in range(48)],45)
+        save('stack-graphite',[stack(i) for i in range(48)],55)
+        for p in pjs:save(p[0]+'-graphite',[project(i,p) for i in range(40)],50)
         save('contributions',[contributions(i) for i in range(48)],55)
         save('languages',[languages(i) for i in range(48)],55)

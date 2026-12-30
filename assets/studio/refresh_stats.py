@@ -34,7 +34,7 @@ def main():
     raw,counts,nodes,counter=fetch()
     end=datetime.date.fromisoformat(max(counts));start=end-datetime.timedelta(days=111)
     weeks=[sum(counts.get((start+datetime.timedelta(days=j)).isoformat(),0) for j in range(k*7,k*7+7)) for k in range(16)]
-    digest=hashlib.sha256(json.dumps([str(end),weeks,sorted(counter.items())],sort_keys=True).encode()).hexdigest()[:12]
+    digest=hashlib.sha256(json.dumps(['graphite-v1',str(end),weeks,sorted(counter.items())],sort_keys=True).encode()).hexdigest()[:12]
     prefix=f'{end.isoformat()}-{digest}'
     names=[f'stats-contributions-{prefix}',f'stats-languages-{prefix}']
     md=BASE/'README.md'
