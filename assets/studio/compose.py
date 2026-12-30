@@ -4,7 +4,7 @@ Usage: python compose.py <rendered-frame-dir> <public-language-json> <public-con
 from PIL import Image,ImageDraw,ImageFont
 import pathlib,sys,math,json,re,datetime,collections,numpy as np
 OUT=pathlib.Path(__file__).parent; FRAMES=pathlib.Path(sys.argv[1])
-PAPER='#f2eee5'; PALE='#e5e0d6'; NAVY='#121a29'; INK='#142032'; DIM='#526070'; BLUE='#234dbe'; ORANGE='#cf582f'; MINT='#74dbbd'; WHITE='#f5f1e8'; BORDER='#ccc6bb'; GRAY='#91a5bf'
+PAPER='#0B1120'; PALE='#162238'; NAVY='#111C31'; INK='#E2E8F0'; DIM='#A9B9D0'; BLUE='#3B82F6'; ORANGE='#22D3EE'; MINT='#7DD3FC'; WHITE='#E2E8F0'; BORDER='#2A3B56'; GRAY='#91A5BF'
 SUP='/System/Library/Fonts/Supplemental/'
 def font(n,b=False,mono=False,serif=False):
     return ImageFont.truetype('/System/Library/Fonts/Menlo.ttc' if mono else SUP+('Georgia.ttf' if serif else 'Arial Bold.ttf' if b else 'Arial.ttf'),n)
@@ -27,6 +27,7 @@ def hero(i):
     scene_bg=shot.getpixel((0,0));d.rectangle((506,0,w,h),fill=scene_bg)
     im.paste(shot.resize((594,594),Image.Resampling.LANCZOS),(506,0))
     d=ImageDraw.Draw(im)
+    rule(d,(505,0),(505,h),'#2A3B56',2)
     txt(d,(35,33),'A H  /  ENGINEERING STUDIO',19,ORANGE,b=True,mono=True)
     rule(d,(35,70),(465,70),BORDER)
     txt(d,(35,115),'Akash',83,INK,serif=True)
@@ -124,8 +125,8 @@ def contributions(i):
     for k,n in enumerate(values):
         x=x0+k*42;y=base-max(2,n/maxv*186);col=ORANGE if i//3%16==k else BLUE
         d.rounded_rectangle((x,y,x+23,base),radius=2,fill=col)
-        d.polygon([(x,y),(x+8,y-5),(x+31,y-5),(x+23,y)],fill='#eb9266' if col==ORANGE else '#6484dc')
-        d.polygon([(x+23,y),(x+31,y-5),(x+31,base-5),(x+23,base)],fill='#8c3a22' if col==ORANGE else '#19387f')
+        d.polygon([(x,y),(x+8,y-5),(x+31,y-5),(x+23,y)],fill='#B3F5FF' if col==ORANGE else '#8CB8FF')
+        d.polygon([(x+23,y),(x+31,y-5),(x+31,base-5),(x+23,base)],fill='#08798B' if col==ORANGE else '#1D4B91')
         if n:txt(d,(x+15,y-13),str(n),16,DIM,b=True,anchor='mb')
     txt(d,(x0,374),start.strftime('%b %d'),18,DIM);txt(d,(1065,374),end.strftime('%b %d, %Y'),18,DIM,anchor='ra')
     txt(d,(35,409),'PUBLIC PROFILE SNAPSHOT · WEEKLY COUNTS',15,DIM,mono=True)
@@ -140,7 +141,7 @@ def languages(i):
     txt(d,(30,25),'05 / LANGUAGE FOOTPRINT',19,ORANGE,b=True,mono=True)
     txt(d,(30,54),'What my public code is made of.',42,INK,serif=True)
     rule(d,(30,116),(1070,116),BORDER)
-    cols=[BLUE,'#dc6c3d','#418d80','#7796c8','#9b6d9b','#c5bfb3']
+    cols=[BLUE,ORANGE,'#60A5FA','#818CF8','#A5B4FC','#94A3B8']
     x=35
     for k,(name,v) in enumerate(items):
         width=round(v/total*1030);d.rectangle((x,145,x+width,185),fill=cols[k]);x+=width

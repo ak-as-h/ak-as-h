@@ -4,13 +4,13 @@ import Metal
 import simd
 let out=CommandLine.arguments[1]
 let mode=CommandLine.arguments.count>2 ? CommandLine.arguments[2] : "all"
-let navy=NSColor(srgbRed:0.056,green:0.084,blue:0.143,alpha:1)
-let cobalt=NSColor(srgbRed:0.13,green:0.36,blue:0.92,alpha:1)
+let navy=NSColor(srgbRed:0.043,green:0.067,blue:0.125,alpha:1)
+let cobalt=NSColor(srgbRed:0.231,green:0.51,blue:0.965,alpha:1)
 let ice=NSColor(srgbRed:0.62,green:0.83,blue:1,alpha:1)
-let copper=NSColor(srgbRed:0.98,green:0.45,blue:0.20,alpha:1)
-let pearl=NSColor(srgbRed:0.95,green:0.93,blue:0.88,alpha:1)
+let copper=NSColor(srgbRed:0.133,green:0.827,blue:0.933,alpha:1)
+let pearl=NSColor(srgbRed:0.886,green:0.910,blue:0.941,alpha:1)
 let graphite=NSColor(srgbRed:0.18,green:0.23,blue:0.3,alpha:1)
-let mint=NSColor(srgbRed:0.19,green:0.72,blue:0.58,alpha:1)
+let mint=NSColor(srgbRed:0.49,green:0.65,blue:0.97,alpha:1)
 func mat(_ color:NSColor,_ metal:Double=0.25,_ rough:Double=0.35,_ emit:Bool=false)->SCNMaterial {
     let m=SCNMaterial();m.lightingModel = .physicallyBased;m.diffuse.contents=color;m.metalness.contents=metal;m.roughness.contents=rough
     if emit {m.emission.contents=color;m.emission.intensity=0.6}
