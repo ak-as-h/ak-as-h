@@ -360,6 +360,41 @@ def navigation_studio(i,kind,mobile=False):
     rule(d,(x-9,y),(x,y),col,3)
     rule(d,(x,y),(x,y+9),col,3)
     return im
+def tactile_link(i,kind,mobile=False):
+    """Original tactile-card motion. A physical-looking face presses and returns;
+    no CSS or JavaScript hover events are required by GitHub's README renderer."""
+    labels={'portfolio':('Portfolio','Explore my work',ORANGE,0.0),
+            'linkedin':('LinkedIn','Connect with me','#60A5FA',0.14),
+            'repositories':('Repositories','Browse my code',BLUE,0.28)}
+    title,subtitle,accent,phase=labels[kind]
+    w,h=(220,174) if mobile else (360,142)
+    shot=frame('nav-'+kind,i%48);bg=shot.getpixel((0,0))
+    p=(i/72+phase)%1
+    travel=math.sin(math.pi*(p-0.28)/0.36)**2 if 0.28<=p<=0.64 else 0
+    y=3+round(8*travel);faceh=h-23
+    im=Image.new('RGBA',(w,h),(0,0,0,0));d=ImageDraw.Draw(im)
+    # Lower support and a pressed-face reveal provide visible depth.
+    d.rounded_rectangle((6,13,w-6,h-2),radius=13,fill='#080D15',outline=BORDER,width=1)
+    d.rounded_rectangle((6,10,w-6,h-6),radius=12,fill='#1B2634',outline=accent,width=2)
+    d.rounded_rectangle((2,y,w-2,y+faceh+7),radius=13,fill='#101721',outline='#303C4B',width=2)
+    d.rounded_rectangle((2,y,w-2,y+faceh),radius=13,fill=bg,outline=accent if travel>0.65 else BORDER,width=2)
+    # Brushed, tinted top edge and concise iconography.
+    d.line((15,y+3,w-15,y+3),fill=accent,width=1 if travel<0.5 else 2)
+    if mobile:
+        icon=shot.crop((47,47,253,253)).resize((105,105),Image.Resampling.LANCZOS)
+        im.paste(icon,(57,y+6));d=ImageDraw.Draw(im)
+        txt(d,(w//2,y+127),'Code' if kind=='repositories' else title,28,WHITE,b=True,anchor='mm')
+        x,yy=194,y+22
+    else:
+        icon=shot.crop((45,45,255,255)).resize((106,106),Image.Resampling.LANCZOS)
+        im.paste(icon,(9,y+6));d=ImageDraw.Draw(im)
+        txt(d,(123,y+24),title,28,WHITE,b=True)
+        txt(d,(123,y+64),subtitle,19,DIM)
+        x,yy=336,y+27
+    rule(d,(x-11,yy+11),(x,yy),accent,3)
+    rule(d,(x-9,yy),(x,yy),accent,3)
+    rule(d,(x,yy),(x,yy+9),accent,3)
+    return im
 if __name__ == "__main__":
     if "--navigation-only" not in sys.argv:
         save('hero-minimal',[hero(i) for i in range(72)],65)
