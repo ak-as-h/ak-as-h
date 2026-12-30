@@ -29,7 +29,7 @@ def save(name,arr,dur=50):
     arr[0].save(OUT/f'{name}.webp',save_all=True,append_images=arr[1:],duration=dur,loop=0,quality=84,method=4)
     arr[0].save(OUT/f'{name}.png');print(name,len(arr),(OUT/f'{name}.webp').stat().st_size,flush=True)
 def hero(i):
-    w,h=1100,580;im=canvas(w,h);d=ImageDraw.Draw(im)
+    w,h=1100,520;im=canvas(w,h);d=ImageDraw.Draw(im)
     # Two-tone editorial cover, branded border/caption.
     d.rectangle((506,0,w,h),fill=NAVY)
     shot=frame('hero',i)
@@ -46,12 +46,7 @@ def hero(i):
     txt(d,(35,292),'Python · AI engineering',26,BLUE,b=True)
     txt(d,(35,374),'Building practical software.',24,DIM)
     txt(d,(35,409),'Exploring intelligent systems.',24,DIM)
-    rule(d,(35,515),(465,515),BORDER)
-    txt(d,(35,535),'REACH US BUSINESS HUB',18,INK,mono=True)
     txt(d,(1070,33),'PYTHON · WEB · DATA · AI',15,GRAY,mono=True,anchor='ra')
-    rule(d,(535,516),(1070,516),BORDER)
-    txt(d,(535,537),'THIRUVANANTHAPURAM · INDIA',16,WHITE,mono=True)
-    dots(d,980,544,i//12,ORANGE)
     return im
 def timeline(i):
     w,h=1100,390;im=canvas(w,h);d=ImageDraw.Draw(im)
@@ -199,7 +194,7 @@ def navigation(i,kind):
     return im
 # Responsive portrait artwork for GitHub's narrow mobile profile column.
 def mobile_hero(i):
-    w,h=680,800
+    w,h=680,700
     shot=frame('hero',i); scene_bg=shot.getpixel((0,0))
     im=canvas(w,h,scene_bg);d=ImageDraw.Draw(im)
     txt(d,(34,43),'Akash H',83,INK,serif=True)
@@ -209,8 +204,6 @@ def mobile_hero(i):
     scale=shot.width/700
     art=shot.crop(tuple(round(n*scale) for n in (43,126,658,610))).resize((650,447),Image.Resampling.LANCZOS)
     im.paste(art,(15,264))
-    d=ImageDraw.Draw(im);rule(d,(34,742),(646,742),BORDER,2)
-    txt(d,(34,761),'Reach Us Business Hub',28,INK,b=True)
     return im
 def mobile_journey(i):
     w,h=680,754;im=canvas(w,h);d=ImageDraw.Draw(im)
@@ -343,7 +336,7 @@ def vyron_feature(i,mobile=False):
     return im
 if __name__ == "__main__":
     if "--navigation-only" not in sys.argv:
-        save('hero-final',[hero(i) for i in range(72)],65)
+        save('hero-minimal',[hero(i) for i in range(72)],65)
     if "--navigation" in sys.argv or "--navigation-only" in sys.argv:
         for key in ("portfolio","linkedin","repositories"):
             save("nav-"+key+"-graphite",[navigation(i,key) for i in range(40)],50)
