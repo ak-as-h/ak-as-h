@@ -288,5 +288,54 @@ func project(_ kind:Int,_ name:String){
     }
     print("\(name) rendered")
 }
+// Navigation objects use the same 3D scene and Graphite Studio palette as the hero.
+func navIcon(_ kind:String) {
+    let (_,root,renderer)=setup(true)
+    let cam=renderer.pointOfView!;cam.camera!.orthographicScale=1.55
+    cam.position=SCNVector3(2.3,1.7,7.5);cam.look(at:SCNVector3(0,0,0))
+    for n in renderer.scene!.rootNode.childNodes {if let l=n.light {l.intensity *= 0.52}}
+    let obj=SCNNode();root.addChildNode(obj)
+    let linkedinBlue=NSColor(srgbRed:0.12,green:0.43,blue:0.74,alpha:1)
+    if kind=="portfolio" {
+        // Layered browser window with warm metallic trim and a real grid of UI panels.
+        _=box(obj,0,0,-0.06,1.60,1.23,0.15,copper,0.085,0.58)
+        _=box(obj,0,-0.03,0.044,1.47,1.08,0.04,navy,0.055,0.37)
+        _=box(obj,0,0.41,0.08,1.44,0.18,0.04,graphite,0.025)
+        for j in 0..<3{_=sphere(obj,-0.56+CGFloat(j)*0.13,0.41,0.12,0.042,copper,0.2,true)}
+        _=box(obj,-0.43,-0.12,0.085,0.44,0.61,0.045,cobalt,0.045,0.32)
+        for j in 0..<3{
+            _=box(obj,0.23,0.11-CGFloat(j)*0.19,0.085,0.74-CGFloat(j)*0.11,0.085,0.035,pearl,0.016,0.12)
+        }
+    } else if kind=="linkedin" {
+        _=box(obj,0,0,0,1.36,1.36,0.26,linkedinBlue,0.13,0.43)
+        let g=SCNText(string:"in",extrusionDepth:0.06)
+        g.font=NSFont.systemFont(ofSize:1,weight:.bold)
+        g.chamferRadius=0.012;g.flatness=0.02
+        g.materials=[mat(pearl,0.12,0.31)]
+        let n=SCNNode(geometry:g)
+        let (lo,hi)=g.boundingBox
+        let size=(hi.x-lo.x)
+        let f=1.02/max(0.1,size)
+        n.scale=SCNVector3(f,f,f)
+        n.position=SCNVector3(-(hi.x+lo.x)/2*f,-(hi.y+lo.y)/2*f,0.145)
+        obj.addChildNode(n)
+    } else{
+        let a=SCNVector3(-0.38,0.55,0.02),b=SCNVector3(-0.38,-0.55,0.02),c=SCNVector3(0.45,0.40,0.02),d=SCNVector3(0.45,0.06,0.02),e=SCNVector3(-0.38,-0.25,0.02)
+        _=bar(obj,a,b,0.066,ice);_=bar(obj,c,d,0.065,cobalt);_=bar(obj,d,e,0.065,cobalt)
+        for point in [a,b,c] {
+            _=sphere(obj,point.x,point.y,point.z,0.155,cobalt,0.52)
+            _=sphere(obj,point.x,point.y,point.z+0.075,0.073,pearl,0.16,true)
+        }
+    }
+    for i in 0..<48 {
+        let t=CGFloat(i)*2*CGFloat.pi/48
+        obj.eulerAngles=SCNVector3(0.06*sin(t),0.24*sin(t),0.035*sin(t))
+        obj.position.y=0.065*sin(t)
+        save(renderer,"nav-"+kind,i,300)
+    }
+    print("nav-"+kind+" rendered")
+}
 if mode=="hero" || mode=="all"{hero()}
 if mode=="cards" || mode=="all"{for (i,n) in ["vyron","oakridge","grocery","solitude","freshkeep","resume"].enumerated(){project(i,n)}}
+
+if mode=="navigation" {for key in ["portfolio","linkedin","repositories"] {navIcon(key)}}

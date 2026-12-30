@@ -334,6 +334,32 @@ def vyron_feature(i,mobile=False):
     pulse=95+(465-95)*i/40;d.ellipse((pulse-6,215,pulse+6,227),fill=ORANGE)
     txt(d,(35,319),'Next.js APIs · Role-based access · MongoDB Atlas',19,DIM)
     return im
+def navigation_studio(i,kind,mobile=False):
+    titles={'portfolio':('Portfolio','Explore my work',ORANGE),
+            'linkedin':('LinkedIn','Connect with me','#60A5FA'),
+            'repositories':('Repositories','Browse my code',BLUE)}
+    title,subtitle,col=titles[kind]
+    shot=frame('nav-'+kind,i); bg=shot.getpixel((0,0))
+    w,h=(220,160) if mobile else (360,124)
+    im=canvas(w,h,bg);d=ImageDraw.Draw(im)
+    if mobile:
+        icon=shot.crop((47,47,253,253)).resize((111,111),Image.Resampling.LANCZOS)
+        im.paste(icon,(54,7));d=ImageDraw.Draw(im)
+        txt(d,(w//2,137),'Code' if kind=='repositories' else title,28,WHITE,b=True,anchor='mm')
+        x,y=193,19
+    else:
+        icon=shot.crop((45,45,255,255)).resize((112,112),Image.Resampling.LANCZOS)
+        im.paste(icon,(5,6));d=ImageDraw.Draw(im)
+        txt(d,(123,28),title,28,WHITE,b=True)
+        txt(d,(123,69),subtitle,19,DIM)
+        x,y=336,26
+    # Deliberate, quiet shape: no extra copy, no serial numbers.
+    d.rounded_rectangle((1,1,w-2,h-2),radius=12,outline=BORDER,width=2)
+    d.rounded_rectangle((1,1,5,h-2),radius=2,fill=col)
+    rule(d,(x-11,y+11),(x,y),col,3)
+    rule(d,(x-9,y),(x,y),col,3)
+    rule(d,(x,y),(x,y+9),col,3)
+    return im
 if __name__ == "__main__":
     if "--navigation-only" not in sys.argv:
         save('hero-minimal',[hero(i) for i in range(72)],65)
