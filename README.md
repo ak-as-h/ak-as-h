@@ -12,9 +12,9 @@
 
 ## About me
 
-I'm a **Full Stack Developer using Python at Reach Us Business Hub**, based in Thiruvananthapuram, Kerala. I build database-backed web applications, integrate APIs and create practical business workflows. I'm particularly interested in AI engineering, LLM integration and intelligent automation.
+I'm a **Full Stack Developer using Python at Reach Us Business Hub**, based in Thiruvananthapuram, Kerala. I build database-backed web applications, integrate APIs and create practical business workflows. Before Reach Us, I worked as a **MEAN/MERN Stack Developer Intern at Luminar Technolab**, starting in June 2026. I'm particularly interested in AI engineering, LLM integration and intelligent automation.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/journey.png"><img src="assets/motion/journey.webp" width="100%" alt="Career path: B.Tech in Computer Science and Engineering, 2022–2026, John Cox Memorial CSI Institute of Technology; current Full Stack Developer at Reach Us Business Hub; next focus AI engineering, LLMs, automation and agents."/></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/journey.png"><img src="assets/motion/journey.webp" width="100%" alt="Career path: B.Tech in Computer Science and Engineering, 2022–2026, John Cox Memorial CSI Institute of Technology; June 2026, MEAN/MERN Stack Developer Intern at Luminar Technolab; current Full Stack Developer at Reach Us Business Hub; next focus AI engineering, LLMs, automation and agents."/></picture>
 
 ## Technical toolkit
 
