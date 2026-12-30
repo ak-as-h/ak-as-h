@@ -199,6 +199,151 @@ def navigation(i,kind):
     rule(d,(xo+8,yo-8),(xo+8,yo+1),accent,3)
     rule(d,(xo-1,yo-8),(xo+8,yo-8),accent,3)
     return im
+# Responsive portrait artwork for GitHub's narrow mobile profile column.
+def mobile_hero(i):
+    w,h=680,800
+    shot=frame('hero',i); scene_bg=shot.getpixel((0,0))
+    im=canvas(w,h,scene_bg);d=ImageDraw.Draw(im)
+    txt(d,(34,28),'ENGINEERING STUDIO',23,ORANGE,mono=True,b=True)
+    rule(d,(34,72),(646,72),BORDER,2)
+    txt(d,(34,95),'Akash H',83,INK,serif=True)
+    txt(d,(34,199),'Full Stack Developer',40,INK,b=True)
+    txt(d,(34,251),'Python · AI engineering',33,BLUE,b=True)
+    scale=shot.width/700
+    art=shot.crop(tuple(round(n*scale) for n in (43,126,658,610))).resize((650,447),Image.Resampling.LANCZOS)
+    im.paste(art,(15,286))
+    d=ImageDraw.Draw(im);rule(d,(34,742),(646,742),BORDER,2)
+    txt(d,(34,761),'Reach Us Business Hub',28,INK,b=True)
+    return im
+def mobile_journey(i):
+    w,h=680,754;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(35,25),'Career journey',47,INK,serif=True)
+    rule(d,(35,92),(645,92),BORDER,2)
+    entries=[
+        ('2022–2026','B.Tech / CSE','John Cox Memorial CSI Institute',MINT),
+        ('JUNE 2026','MEAN/MERN Stack Developer Intern','Luminar Technolab',ORANGE),
+        ('CURRENT','Full Stack Developer','Reach Us Business Hub',BLUE),
+        ('NEXT FOCUS','AI Engineering','LLMs · Automation · Intelligent agents',MINT)
+    ]
+    for j in range(3):
+        a=132+155*j;b=a+155
+        if j==2:
+            for y in range(a+12,b,20):rule(d,(53,y),(53,min(y+11,b)),MINT,4)
+        else:rule(d,(53,a),(53,b),BLUE if j==1 else MINT,4)
+    py=132+(465*i/48);d.ellipse((44,py-9,62,py+9),fill=ORANGE)
+    for k,(date,title,detail,col) in enumerate(entries):
+        y=130+k*155
+        d.ellipse((39,y-14,67,y+14),fill=PAPER,outline=col,width=4)
+        d.ellipse((48,y-5,58,y+5),fill=col)
+        txt(d,(89,y-27),date,24,col,mono=True,b=True)
+        # one line if possible; longest title wraps naturally into two lines at full size.
+        if k==1:
+            txt(d,(89,y+8),'MEAN/MERN Stack',34,INK,b=True)
+            txt(d,(89,y+46),'Developer Intern',34,INK,b=True)
+            txt(d,(89,y+86),detail,26,DIM)
+        else:
+            txt(d,(89,y+8),title,34,INK,b=True)
+            txt(d,(89,y+54),detail,25,DIM)
+    return im
+def mobile_stack(i):
+    w,h=680,645;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(35,26),'Technical toolkit',47,INK,serif=True)
+    rule(d,(35,92),(645,92),BORDER,2)
+    blocks=[('FRONTEND',['React / Next.js','TypeScript','Tailwind CSS'],MINT),
+      ('BACKEND',['Python / Node.js','Express','REST APIs'],BLUE),
+      ('DATA',['Supabase','PostgreSQL','MongoDB / Firebase'],ORANGE),
+      ('AI & ML',['Ollama / LLMs','TensorFlow','OpenCV'],MINT)]
+    for j,(title,tech,col) in enumerate(blocks):
+        x=34+(j%2)*322;y=125+(j//2)*215
+        txt(d,(x,y),title,29,col,b=True)
+        rule(d,(x,y+44),(x+278,y+44),col,4 if (i//12)%4==j else 2)
+        for k,line in enumerate(tech):txt(d,(x,y+63+39*k),line,27,INK if k==0 else DIM,b=k==0)
+    rule(d,(35,534),(645,534),BORDER,2)
+    txt(d,(35,553),'DEPLOYMENT',25,ORANGE,mono=True,b=True)
+    txt(d,(35,588),'Git · GitHub · Vercel · Linux',30,INK)
+    return im
+def nav_mobile(i,kind):
+    labels={'portfolio':('Portfolio',ORANGE),'linkedin':('LinkedIn','#60A5FA'),'repositories':('Code',BLUE)}
+    title,col=labels[kind]
+    w,h=220,160;im=canvas(w,h,NAVY);d=ImageDraw.Draw(im)
+    d.rounded_rectangle((1,1,w-2,h-2),radius=16,fill=NAVY,outline=BORDER,width=2)
+    cx=110;cy=61
+    if kind=='portfolio':
+        d.rounded_rectangle((cx-35,cy-24,cx+35,cy+25),radius=7,outline=col,width=4)
+        rule(d,(cx-35,cy-9),(cx+35,cy-9),col,3)
+        for j in range(3):d.ellipse((cx-28+j*9,cy-18,cx-23+j*9,cy-13),fill=WHITE)
+        for j in range(3):rule(d,(cx-20,cy+2+j*8),(cx+20-j*6,cy+2+j*8),WHITE,3)
+    elif kind=='linkedin':
+        d.rounded_rectangle((cx-30,cy-30,cx+30,cy+30),radius=8,fill='#2563A8')
+        txt(d,(cx,cy-1),'in',47,WHITE,b=True,anchor='mm')
+    else:
+        pts=[(cx-25,cy-28),(cx-25,cy+27),(cx+27,cy-24)]
+        rule(d,pts[0],pts[1],col,4);rule(d,pts[2],(cx+27,cy),col,4);rule(d,(cx+27,cy),(cx-25,cy+15),col,4)
+        for x,y in pts:d.ellipse((x-7,y-7,x+7,y+7),fill=NAVY,outline=WHITE,width=3)
+    txt(d,(cx,126),title,29,WHITE,b=True,anchor='mm')
+    shift=2*math.sin(i*2*math.pi/40)
+    rule(d,(184+shift,31-shift),(196+shift,19-shift),col,2)
+    rule(d,(196+shift,19-shift),(196+shift,27-shift),col,2)
+    rule(d,(188+shift,19-shift),(196+shift,19-shift),col,2)
+    return im
+def mobile_contrib(i,weeks,start,end):
+    w,h=680,570;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(35,30),'Contribution activity',43,INK,serif=True)
+    rule(d,(35,91),(645,91),BORDER,2)
+    txt(d,(35,108),str(sum(weeks)),85,BLUE,serif=True)
+    txt(d,(35,212),'contributions in the last 16 weeks',26,DIM)
+    txt(d,(35,253),f'Peak week: {max(weeks)}',28,ORANGE,b=True)
+    maxv=max(weeks) or 1;base=480;x0=36
+    for q in (0,.5,1):rule(d,(35,base-180*q),(645,base-180*q),BORDER)
+    for j,value in enumerate(weeks):
+        x=x0+j*38;top=base-max(2,value/maxv*180);col=ORANGE if i//3%16==j else BLUE
+        d.rounded_rectangle((x,top,x+26,base),2,fill=col)
+        if value:txt(d,(x+13,top-4),str(value),19,INK,b=True,anchor='mb')
+    txt(d,(35,507),start.strftime('%b %d'),25,DIM)
+    txt(d,(645,507),end.strftime('%b %d, %Y'),25,DIM,anchor='ra')
+    return im
+def mobile_lang(i,items,total):
+    w,h=680,585;im=canvas(w,h);d=ImageDraw.Draw(im)
+    txt(d,(35,30),'Public code languages',43,INK,serif=True)
+    rule(d,(35,91),(645,91),BORDER,2)
+    cols=[BLUE,ORANGE,MINT,'#60A5FA','#F0ABFC','#94A3B8'];x=35
+    for j,(name,v) in enumerate(items):
+        right=35+round(610*sum(z for _,z in items[:j+1])/total)
+        if right>x:d.rectangle((x,130,right,170),fill=cols[j])
+        x=right
+    pointer=35+round(610*i/48);rule(d,(pointer,124),(pointer,177),INK,2)
+    for j,(name,v) in enumerate(items):
+        y=205+j*54;d.rounded_rectangle((35,y+4,60,y+29),radius=4,fill=cols[j])
+        txt(d,(78,y),name,31,INK,b=True)
+        txt(d,(645,y),f'{100*v/total:.1f}%',31,DIM,mono=True,anchor='ra')
+    txt(d,(35,543),'Public project code bytes',23,DIM)
+    return im
+def vyron_feature(i,mobile=False):
+    shot=frame('vyron',i);bg=shot.getpixel((0,0))
+    if mobile:
+        w,h=680,500;im=canvas(w,h,bg);d=ImageDraw.Draw(im)
+        txt(d,(35,25),'From enquiry to quotation',39,INK,serif=True)
+        rule(d,(35,84),(645,84),BORDER,2)
+        tile=shot.crop((0,48,390,342)).resize((490,370),Image.Resampling.LANCZOS)
+        im.paste(tile,(95,90));d=ImageDraw.Draw(im)
+        for x,label,col in [(148,'Enquiry',BLUE),(340,'Pipeline',MINT),(530,'Quotation',ORANGE)]:
+            txt(d,(x,459),label,28,col,b=True,anchor='mm')
+        return im
+    w,h=1100,365;im=canvas(w,h);d=ImageDraw.Draw(im)
+    d.rectangle((574,0,w,h),fill=bg)
+    tile=shot.crop((0,48,390,342)).resize((486,366),Image.Resampling.LANCZOS)
+    im.paste(tile,(594,0));d=ImageDraw.Draw(im)
+    txt(d,(34,31),'From enquiry',53,INK,serif=True)
+    txt(d,(34,91),'to quotation.',53,INK,serif=True)
+    rule(d,(35,162),(540,162),BORDER,2)
+    stages=[(95,'Enquiry',BLUE),(280,'Pipeline',MINT),(465,'Quotation',ORANGE)]
+    for j,(x,label,col) in enumerate(stages):
+        if j<2:rule(d,(x,221),(stages[j+1][0],221),BORDER,4)
+        d.ellipse((x-14,207,x+14,235),fill=PAPER,outline=col,width=3)
+        txt(d,(x,259),label,26,col,b=True,anchor='mm')
+    pulse=95+(465-95)*i/40;d.ellipse((pulse-6,215,pulse+6,227),fill=ORANGE)
+    txt(d,(35,319),'Next.js APIs · Role-based access · MongoDB Atlas',19,DIM)
+    return im
 if __name__ == "__main__":
     if "--navigation-only" not in sys.argv:
         save('hero-connected',[hero(i) for i in range(72)],65)
