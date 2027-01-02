@@ -78,11 +78,11 @@ Résumé editing, live document previews and PDF export.<br>
 ## GitHub activity
 
 <!-- STATS:START -->
-<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/studio/stats-contributions-mobile-2027-01-01-97488658ed57.png"><source media="(max-width: 600px)" srcset="assets/studio/stats-contributions-mobile-2027-01-01-97488658ed57.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-contributions-2027-01-01-97488658ed57.png"><img src="assets/studio/stats-contributions-2027-01-01-97488658ed57.webp" width="100%" alt="106 publicly displayed contributions, 2026-09-12 to 2027-01-01; peak seven-day period: 32."/></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/studio/stats-contributions-mobile-2027-01-02-a049d59f6b69.png"><source media="(max-width: 600px)" srcset="assets/studio/stats-contributions-mobile-2027-01-02-a049d59f6b69.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-contributions-2027-01-02-a049d59f6b69.png"><img src="assets/studio/stats-contributions-2027-01-02-a049d59f6b69.webp" width="100%" alt="108 publicly displayed contributions, 2026-09-13 to 2027-01-02; peak seven-day period: 34."/></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/studio/stats-languages-mobile-2027-01-01-97488658ed57.png"><source media="(max-width: 600px)" srcset="assets/studio/stats-languages-mobile-2027-01-01-97488658ed57.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-languages-2027-01-01-97488658ed57.png"><img src="assets/studio/stats-languages-2027-01-01-97488658ed57.webp" width="100%" alt="Public project code by language: TypeScript 41.9%, JavaScript 41.1%, HTML 9.1%, CSS 4.8%, PLpgSQL 2.8%, Other 0.1%."/></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/studio/stats-languages-mobile-2027-01-02-a049d59f6b69.png"><source media="(max-width: 600px)" srcset="assets/studio/stats-languages-mobile-2027-01-02-a049d59f6b69.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/stats-languages-2027-01-02-a049d59f6b69.png"><img src="assets/studio/stats-languages-2027-01-02-a049d59f6b69.webp" width="100%" alt="Public project code by language: JavaScript 42.3%, TypeScript 39.9%, HTML 8.7%, CSS 6.2%, PLpgSQL 2.7%, Other 0.1%."/></picture>
 
-<sub>Automatically refreshed daily from publicly visible GitHub contributions and public non-fork project repository language bytes (excluding this profile repository). Last data date: 01 Jan 2027.</sub>
+<sub>Automatically refreshed daily from publicly visible GitHub contributions and public non-fork project repository language bytes (excluding this profile repository). Last data date: 02 Jan 2027.</sub>
 <!-- STATS:END -->
 
 ---
